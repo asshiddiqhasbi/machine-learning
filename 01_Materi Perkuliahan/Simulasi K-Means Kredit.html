@@ -1,0 +1,268 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Simulasi K-Means Kredit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: plot besar di kiri, panel langkah dan kontrol di kanan; satu kolom di layar sempit. Palet biru dongker, kuning, putih. */
+:root{
+  --bg:#F4F7FB; --panel:#FFFFFF; --ink:#12294B; --muted:#51627A; --line:#DCE4EF; --grid:#E6ECF4;
+  --accent:#1F5C99; --yellow:#FFC72C; --on-yellow:#12294B; --focus:#1F5C99;
+  --c1:#1F5C99; --c2:#D85A30; --c3:#14876B; --c4:#7B5EA7; --c5:#B8408A; --c6:#9A7400;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1F3A; --panel:#16305A; --ink:#F2F6FC; --muted:#B4C3DA; --line:#2C4F82; --grid:#24437A;
+  --accent:#7DB8F2; --focus:#FFC72C;
+  --c1:#6FB1F0; --c2:#F08A5D; --c3:#3FC9A0; --c4:#B79BE0; --c5:#EE7FBE; --c6:#E4B93C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1F3A; --panel:#16305A; --ink:#F2F6FC; --muted:#B4C3DA; --line:#2C4F82; --grid:#24437A;
+  --accent:#7DB8F2; --focus:#FFC72C;
+  --c1:#6FB1F0; --c2:#F08A5D; --c3:#3FC9A0; --c4:#B79BE0; --c5:#EE7FBE; --c6:#E4B93C; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--muted);max-width:62ch;margin-top:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.plotcard{padding:14px 14px 10px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--font);fill:var(--muted);font-size:13px}
+.stepper{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.on{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+.chip.done{color:var(--ink);border-color:var(--accent)}
+.expl h2{font-size:19px;font-weight:800;line-height:1.25}
+.expl p{margin-top:6px;color:var(--ink)}
+.note{margin-top:10px;font-size:14px;color:var(--muted);border-left:3px solid var(--yellow);padding-left:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{font:inherit;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;border:1.5px solid var(--accent);background:transparent;color:var(--accent)}
+button.primary{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow);flex:1 1 220px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ctl{display:flex;flex-direction:column;gap:14px;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+label{font-weight:600}
+.kval{font-size:26px;font-weight:800;min-width:1.5em;text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:700;color:var(--muted);font-size:13px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.tw{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.small{font-size:14px;color:var(--muted)}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Simulasi K-Means Kredit</h1>
+    <p class="lead">250 pemohon kredit dikelompokkan berdasarkan gaji dan skor kredit. Tekan Langkah berikutnya untuk melihat tiap tahap, atau geser nilai K untuk mencoba jumlah kelompok lain.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card plotcard" aria-label="Grafik pemohon kredit">
+      <svg id="plot" viewBox="0 0 760 500" role="img" aria-label="Sebaran 250 pemohon kredit menurut gaji dan skor kredit, diwarnai menurut kelompok K-Means"></svg>
+    </section>
+
+    <aside class="card" aria-label="Langkah dan kontrol">
+      <div class="stepper" id="stepper"></div>
+      <div class="expl" aria-live="polite">
+        <h2 id="stepTitle"></h2>
+        <p id="stepText"></p>
+        <p class="note" id="stepNote" hidden></p>
+      </div>
+      <div class="stat" id="stat"></div>
+      <div class="btns">
+        <button class="primary" id="next" type="button">Langkah berikutnya</button>
+        <button id="prev" type="button">Mundur</button>
+        <button id="play" type="button">Putar otomatis</button>
+      </div>
+      <div class="ctl">
+        <div>
+          <div class="row"><label for="k">Jumlah kelompok (K)</label><span class="kval" id="kval">3</span></div>
+          <input type="range" id="k" min="2" max="6" step="1" value="3">
+        </div>
+        <label class="check"><input type="checkbox" id="std" checked><span>Samakan skala gaji dan skor (standardisasi)</span></label>
+        <label class="check"><input type="checkbox" id="lines" checked><span>Tampilkan garis ke centroid</span></label>
+        <button id="reseed" type="button">Acak ulang posisi awal centroid</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="two">
+    <section class="card">
+      <h3>Isi tiap kelompok</h3>
+      <p class="small" id="tabNote"></p>
+      <div class="tw"><table id="tab"></table></div>
+    </section>
+    <section class="card">
+      <h3>Memilih K: inertia tiap K</h3>
+      <p class="small">Makin besar K, inertia makin kecil. Pilih siku, tempat penurunan mulai melandai. Titik kuning adalah K yang sedang dipakai.</p>
+      <svg id="elbow" viewBox="0 0 420 220" role="img" aria-label="Grafik inertia terhadap jumlah kelompok K dari 2 sampai 7"></svg>
+    </section>
+  </div>
+</div>
+
+<script>
+const DATA={"g":[11.2,4.2,2.2,8.6,9.3,5.6,10.4,4.4,4.1,8.5,4.8,4.0,9.1,4.3,7.6,13.1,4.8,13.1,12.7,12.9,4.5,13.1,9.3,3.7,8.8,8.3,2.2,4.0,10.5,4.7,4.8,12.2,12.3,4.1,7.0,5.0,13.2,11.3,13.6,3.7,4.0,11.9,10.0,8.2,10.5,8.4,14.0,13.4,12.8,12.5,4.9,6.4,4.5,9.2,8.6,8.2,9.1,12.7,12.7,5.0,4.8,5.9,7.8,4.8,12.4,4.5,13.3,9.6,9.6,11.7,6.8,3.3,8.1,4.9,6.7,13.7,6.9,3.8,4.4,3.4,8.3,12.8,6.4,10.8,11.5,4.1,10.9,6.8,9.5,11.4,5.8,8.2,5.0,7.7,10.8,10.3,9.7,3.9,5.6,13.2,2.0,11.4,9.7,3.7,7.3,3.3,11.2,5.4,7.7,8.3,8.3,8.7,7.5,11.5,7.8,8.5,6.1,6.7,9.3,7.8,12.1,9.7,2.1,7.2,4.5,3.1,2.9,5.8,7.8,9.2,8.5,8.5,14.0,5.7,7.5,12.4,5.8,10.0,11.8,5.0,2.8,6.2,5.3,13.2,6.4,4.9,4.4,13.4,4.8,12.2,4.1,2.0,12.3,8.1,13.4,8.6,13.6,12.3,8.0,3.8,10.2,6.7,10.9,13.6,7.7,11.1,7.6,7.5,8.6,2.3,10.0,5.3,10.4,7.4,11.7,8.8,10.5,6.6,5.6,8.7,3.1,9.1,5.9,4.5,13.3,10.5,13.0,3.6,8.8,6.7,9.4,13.0,11.2,12.4,11.2,13.7,4.5,12.1,10.6,4.5,6.1,5.5,15.9,6.0,6.9,11.1,8.7,5.5,12.0,6.2,9.0,7.8,10.1,14.7,14.2,11.4,13.1,11.4,4.6,10.0,7.8,8.8,3.9,4.4,13.5,12.5,8.1,7.1,9.4,10.0,6.8,6.7,7.3,11.7,9.6,11.4,7.0,10.0,3.1,9.2,7.1,3.9,11.4,4.5,6.4,8.3,10.3,7.9,4.6,10.5],"s":[686,450,512,572,566,524,750,561,516,654,527,564,589,528,581,675,481,649,680,675,500,692,606,482,530,588,530,517,738,555,514,715,626,512,516,534,683,697,702,531,576,663,586,608,647,570,674,687,638,704,514,527,638,651,623,633,536,715,650,580,519,609,613,505,654,557,659,607,623,695,668,520,597,530,564,750,590,553,490,592,639,639,640,729,699,509,660,594,544,683,545,589,560,648,697,660,705,479,598,671,466,672,685,568,590,551,646,537,637,570,631,573,585,588,611,619,620,522,590,584,677,625,508,581,586,506,480,594,599,575,609,571,688,454,565,701,593,650,697,534,536,500,523,743,587,561,550,679,450,676,482,521,719,613,678,655,734,688,612,553,584,569,610,710,541,672,628,591,571,509,594,616,600,547,712,496,703,539,603,567,460,597,623,532,666,647,695,498,615,612,709,661,694,731,662,679,534,662,605,496,616,541,703,537,548,671,616,539,704,475,702,685,670,715,679,660,698,690,562,657,561,622,490,498,722,678,566,622,545,576,494,649,691,679,574,684,603,659,515,615,647,491,654,590,524,612,640,631,578,691]};
+const N=DATA.g.length;
+const fmt=(v,d=1)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const $=id=>document.getElementById(id);
+
+/* ---------- ruang kerja: standardisasi atau mentah ---------- */
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(v=>(v-m)**2)))};
+const mg=mean(DATA.g),ms=mean(DATA.s),sg=sd(DATA.g),ss=sd(DATA.s);
+function toW(g,s,std){return std?[(g-mg)/sg,(s-ms)/ss]:[g,s]}
+function fromW(x,y,std){return std?[x*sg+mg,y*ss+ms]:[x,y]}
+let W=[];
+function buildW(std){W=DATA.g.map((g,i)=>toW(g,DATA.s[i],std))}
+
+/* ---------- K-Means ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function initCent(k,seed){const r=rng(seed*7919+13),idx=new Set();while(idx.size<k)idx.add(Math.floor(r()*N));return[...idx].map(i=>W[i].slice())}
+function assign(C){return W.map(p=>{let b=0,bd=Infinity;C.forEach((c,j)=>{const d=(p[0]-c[0])**2+(p[1]-c[1])**2;if(d<bd){bd=d;b=j}});return b})}
+function update(C,L){return C.map((c,j)=>{let sx=0,sy=0,n=0;L.forEach((l,i)=>{if(l===j){sx+=W[i][0];sy+=W[i][1];n++}});return n?[sx/n,sy/n]:c})}
+function inertia(C,L){return W.reduce((s,p,i)=>s+(p[0]-C[L[i]][0])**2+(p[1]-C[L[i]][1])**2,0)}
+function fullRun(k,seed){let C=initCent(k,seed),L=assign(C),pl;for(let it=0;it<100;it++){C=update(C,L);pl=L;L=assign(C);if(L.every((v,i)=>v===pl[i]))break}return inertia(C,L)}
+const elbowCache={};
+function elbowVals(std){const key=std?'z':'r';if(!elbowCache[key]){buildW(std);elbowCache[key]=[2,3,4,5,6,7].map(k=>{let b=Infinity;for(let s=1;s<=8;s++)b=Math.min(b,fullRun(k,s));return b})}return elbowCache[key]}
+
+/* ---------- state ---------- */
+let S,hist=[],seed=1,timer=null;
+const STEPS=[['data','Data'],['init','Taruh centroid'],['assign','Kelompokkan'],['update','Pindahkan centroid'],['done','Selesai']];
+function fresh(){
+  const std=$('std').checked,k=+$('k').value;buildW(std);
+  S={phase:'data',iter:0,C:null,L:null,lastL:null,std,k};hist=[];
+}
+function snap(){return JSON.parse(JSON.stringify(S))}
+function next(){
+  if(S.phase==='done')return;
+  hist.push(snap());
+  if(S.phase==='data'){S.C=initCent(S.k,seed);S.phase='init'}
+  else if(S.phase==='init'){S.L=assign(S.C);S.lastL=S.L;S.phase='assign';S.iter=1}
+  else if(S.phase==='assign'){S.C=update(S.C,S.L);S.phase='update'}
+  else if(S.phase==='update'){const nl=assign(S.C);const same=nl.every((v,i)=>v===S.L[i]);S.L=nl;S.iter++;S.phase=same?'done':'assign'}
+  render();
+}
+function prev(){if(!hist.length)return;S=hist.pop();render()}
+
+/* ---------- plot ---------- */
+const W_=760,H_=500,ML=62,MR=16,MT=14,MB=52;
+const X=g=>ML+(g-1)/16*(W_-ML-MR), Y=s=>H_-MB-(s-440)/320*(H_-MT-MB);
+const plot=$('plot');let ptEls=[],cenEls=[],lineLayer,cenLayer,ptLayer;
+function buildPlot(){
+  plot.innerHTML='';
+  for(let g=2;g<=16;g+=2){el('line',{x1:X(g),x2:X(g),y1:MT,y2:H_-MB,stroke:css('--grid'),'stroke-width':1},plot);el('text',{x:X(g),y:H_-MB+20,'text-anchor':'middle'},plot).textContent=g}
+  for(let s=450;s<=750;s+=50){el('line',{x1:ML,x2:W_-MR,y1:Y(s),y2:Y(s),stroke:css('--grid'),'stroke-width':1},plot);el('text',{x:ML-10,y:Y(s)+4,'text-anchor':'end'},plot).textContent=s}
+  el('text',{x:(ML+W_-MR)/2,y:H_-10,'text-anchor':'middle',style:'font-weight:700;font-size:14px'},plot).textContent='Gaji (juta rupiah)';
+  const yl=el('text',{x:16,y:(MT+H_-MB)/2,'text-anchor':'middle',transform:`rotate(-90 16 ${(MT+H_-MB)/2})`,style:'font-weight:700;font-size:14px'},plot);yl.textContent='Skor kredit';
+  lineLayer=el('g',{},plot);ptLayer=el('g',{},plot);cenLayer=el('g',{},plot);
+  ptEls=DATA.g.map((g,i)=>el('circle',{cx:X(g),cy:Y(DATA.s[i]),r:5.2,'stroke-width':1},ptLayer));
+  cenEls=[];
+}
+const STAR='M0,-15 L4.4,-5.3 L14.3,-4.6 L6.8,2.2 L9,12 L0,6.9 L-9,12 L-6.8,2.2 L-14.3,-4.6 L-4.4,-5.3 Z';
+function ensureCen(k){
+  if(cenEls.length===k)return;
+  cenLayer.innerHTML='';cenEls=[];
+  for(let j=0;j<k;j++){const g=el('g',{style:'transition:transform .6s ease;transform:translate(0px,0px)'},cenLayer);
+    const p=el('path',{d:STAR,'stroke-width':2.2,'stroke-linejoin':'round'},g);cenEls.push({g,p})}
+}
+const col=j=>css('--c'+(j+1));
+
+/* ---------- render ---------- */
+const TXT={
+ data:['Data awal','Tiap titik adalah satu pemohon kredit: sumbu x gaji, sumbu y skor kredit. Belum ada kelompok, jadi semua titik abu-abu.',null],
+ init:['Taruh centroid','Centroid (bintang) ditaruh di posisi awal secara acak, sebanyak K. Ibarat panitia menaruh bendera pos kumpul.','Hasil akhir bisa sedikit berbeda bila posisi awal berbeda. Coba tombol Acak ulang.'],
+ assign:['Kelompokkan','Setiap pemohon ikut centroid yang paling dekat, sehingga warnanya mengikuti warna bintang.',null],
+ update:['Pindahkan centroid','Setiap centroid pindah ke rata-rata posisi anggotanya. Lihat bintang bergeser ke tengah kerumunannya.',null],
+ done:['Selesai','Tidak ada pemohon yang pindah kelompok dan centroid sudah di tengah kerumunannya. Ini hasil akhir K-Means.',null]
+};
+const NEXTLBL={data:'Langkah berikutnya: taruh centroid',init:'Langkah berikutnya: kelompokkan',assign:'Langkah berikutnya: pindahkan centroid',update:'Langkah berikutnya: kelompokkan ulang',done:'Sudah selesai'};
+function render(){
+  const ph=S.phase,k=S.k;
+  ensureCen(k);
+  /* stepper */
+  const order=STEPS.map(s=>s[0]);let cur=order.indexOf(ph);
+  $('stepper').innerHTML=STEPS.map((s,i)=>`<span class="chip ${i===cur?'on':i<cur?'done':''}">${s[1]}</span>`).join('');
+  /* teks */
+  let [t,x,n]=TXT[ph];
+  if(ph==='assign'||ph==='update')t=`${t} (putaran ${S.iter})`;
+  if(ph==='done')x=`Tidak ada pemohon yang pindah kelompok setelah ${S.iter-1} putaran pemindahan centroid. Ini hasil akhir K-Means.`;
+  $('stepTitle').textContent=t;$('stepText').textContent=x;
+  let note=n;if(!S.std&&ph!=='data'){note='Tanpa standardisasi, selisih skor (ratusan) jauh lebih besar daripada selisih gaji (satuan), sehingga kelompok hanya memotong menurut skor. Nyalakan standardisasi untuk membandingkan.'}
+  $('stepNote').hidden=!note;if(note)$('stepNote').textContent=note;
+  $('next').textContent=NEXTLBL[ph];$('next').disabled=ph==='done';$('prev').disabled=!hist.length;
+  /* titik */
+  const showL=(ph==='assign'||ph==='update'||ph==='done');
+  ptEls.forEach((c,i)=>{const f=showL?col(S.L[i]):css('--muted');c.setAttribute('fill',f);c.setAttribute('fill-opacity',showL?.88:.55);c.setAttribute('stroke',css('--panel'))});
+  /* garis */
+  lineLayer.innerHTML='';
+  if($('lines').checked&&showL){S.L.forEach((l,i)=>{const cc=fromW(S.C[l][0],S.C[l][1],S.std);el('line',{x1:X(DATA.g[i]),y1:Y(DATA.s[i]),x2:X(cc[0]),y2:Y(cc[1]),stroke:col(l),'stroke-opacity':.22,'stroke-width':1},lineLayer)})}
+  /* centroid */
+  cenEls.forEach((c,j)=>{
+    if(S.C&&ph!=='data'){const cc=fromW(S.C[j][0],S.C[j][1],S.std);c.g.style.transform=`translate(${X(cc[0])}px,${Y(cc[1])}px)`;c.g.style.display='';
+      c.p.setAttribute('fill',col(j));c.p.setAttribute('stroke',css('--ink'))}
+    else c.g.style.display='none';
+  });
+  /* statistik + tabel */
+  const stat=[];
+  if(S.C&&S.L&&ph!=='data'&&ph!=='init'){const inr=inertia(S.C,S.L);stat.push(`Inertia: <b>${fmt(inr,1)}</b>`)}
+  stat.push(`Putaran: <b>${ph==='data'||ph==='init'?0:ph==='done'?S.iter-1:S.iter}</b>`);
+  $('stat').innerHTML=stat.join('');
+  renderTable();renderElbow();
+}
+function renderTable(){
+  const ph=S.phase,k=S.k;
+  const has=S.L&&(ph==='assign'||ph==='update'||ph==='done');
+  let rows=[];
+  for(let j=0;j<k;j++){let n=0,sg_=0,ss_=0;if(has)S.L.forEach((l,i)=>{if(l===j){n++;sg_+=DATA.g[i];ss_+=DATA.s[i]}});rows.push({j,n,g:n?sg_/n:null,s:n?ss_/n:null})}
+  let names=rows.map(r=>'Cluster '+(r.j+1));
+  if(has&&ph==='done'&&k===3){const ord=[...rows].sort((a,b)=>b.s-a.s);const nm=['Profil Kuat','Profil Menengah','Profil Berisiko'];ord.forEach((r,i)=>names[r.j]=nm[i]);rows=ord}
+  $('tabNote').textContent=has?(ph==='done'&&k===3?'Dengan K = 3, kelompok diberi nama berdasarkan skor kredit rata-rata. Penamaan ini keputusan manusia, bukan hasil mesin.':'Rata-rata dihitung dari anggota tiap kelompok saat ini.'):'Tabel terisi setelah langkah Kelompokkan.';
+  $('tab').innerHTML=`<thead><tr><th>Kelompok</th><th>Jumlah</th><th>Gaji rata-rata (juta)</th><th>Skor rata-rata</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr><td><span class="dot" style="background:${col(r.j)}"></span>${names[r.j]}</td><td>${has?r.n:'-'}</td><td>${r.g==null?'-':fmt(r.g,1)}</td><td>${r.s==null?'-':fmt(r.s,0)}</td></tr>`).join('')+'</tbody>';
+}
+function renderElbow(){
+  const v=elbowVals($('std').checked);buildW($('std').checked);
+  const svg=$('elbow');svg.innerHTML='';const w=420,h=220,l=52,r=14,t=14,b=38;
+  const mx=Math.max(...v),mn=Math.min(...v)*0.9;
+  const xs=i=>l+i/5*(w-l-r),ys=y=>h-b-(y-mn)/(mx-mn)*(h-t-b);
+  for(let i=0;i<6;i++){el('text',{x:xs(i),y:h-b+20,'text-anchor':'middle'},svg).textContent=i+2}
+  el('text',{x:(l+w-r)/2,y:h-4,'text-anchor':'middle',style:'font-weight:700'},svg).textContent='Jumlah kelompok (K)';
+  [0,.5,1].forEach(f=>{const y=mn+(mx-mn)*f;el('line',{x1:l,x2:w-r,y1:ys(y),y2:ys(y),stroke:css('--grid')},svg);el('text',{x:l-8,y:ys(y)+4,'text-anchor':'end'},svg).textContent=Math.round(y).toLocaleString('id-ID')});
+  el('polyline',{points:v.map((y,i)=>`${xs(i)},${ys(y)}`).join(' '),fill:'none',stroke:css('--accent'),'stroke-width':2.6,'stroke-linejoin':'round'},svg);
+  v.forEach((y,i)=>{const on=(i+2)===S.k;el('circle',{cx:xs(i),cy:ys(y),r:on?9:5,fill:on?css('--yellow'):css('--accent'),stroke:on?css('--ink'):css('--panel'),'stroke-width':on?2:1.5},svg)});
+  buildW(S.std);
+}
+
+/* ---------- kontrol ---------- */
+function restart(){stop();fresh();render()}
+function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='Putar otomatis'}}
+$('next').onclick=()=>{stop();next()};
+$('prev').onclick=()=>{stop();prev()};
+$('play').onclick=()=>{if(timer){stop();return}if(S.phase==='done')restart();$('play').textContent='Jeda';timer=setInterval(()=>{if(S.phase==='done'){stop();return}next()},1100)};
+$('k').oninput=()=>{$('kval').textContent=$('k').value;restart()};
+$('std').onchange=restart;
+$('lines').onchange=render;
+$('reseed').onclick=()=>{seed++;restart()};
+new MutationObserver(()=>{buildPlot();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{buildPlot();render()});
+buildPlot();fresh();render();
+</script>
+
+</body></html>

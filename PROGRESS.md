@@ -4,10 +4,11 @@
 
 ---
 
-## 📌 Status Terkini (Last Updated: 30 Oktober 2026)
-- **Pertemuan Terakhir:** Sesi 6 — *Supervised Learning: Decision Tree (Pohon Keputusan)*.
+## 📌 Status Terkini (Last Updated: 17 November 2026)
+- **Pertemuan Terakhir:** Sesi 9 — *Unsupervised Learning: K-Means Clustering*.
+- **Kuis Machine Learning:** Ada file `SOAL KUIS MACHINE LEARNING.pdf` (5 butir soal mencakup tipe ML, EDA, dan Decision Tree).
 - **Tugas Kelompok 5 (Naive Bayes):** **SELESAI (Final siap kumpul/cetak)**.
-- **Fokus Selanjutnya:** Menunggu instruksi praktikum/tugas terkait Sesi 6 (Decision Tree) atau materi pertemuan berikutnya.
+- **Fokus Selanjutnya:** Penyelesaian Kuis Machine Learning & Praktikum K-Means Clustering Sesi 9.
 
 ---
 
@@ -46,6 +47,20 @@
     - Kasus Multivariat (Aset, Gaji, Pinjaman, Tenor, Skor): Akar terbaik jatuh pada `skor <= 615` (Gini terendah = 0,13).
   - **Feature Importance:** Diukur dari besar penurunan Gini Impurity.
   - **Mitigasi Overfitting:** Pembatasan `max_depth`, `min_samples_split`, dan pruning.
+
+### 5. Sesi 9 — Unsupervised Learning: K-Means Clustering
+- **Status:** Selesai dipelajari.
+- **Materi:** `01_Materi Perkuliahan/Sesi 9 -Unsupervised Learning K-Means Clustering.pdf`
+- **Poin Kunci:**
+  - **Konsep Inti:** Pembelajaran tanpa label (*unlabeled*), pengelompokan berbasis jarak kemiripan (*Euclidean distance*).
+  - **Siklus 5 Langkah:** Inisialisasi $K$ centroid acak $\rightarrow$ asosiasi anggota $\rightarrow$ geser posisi centroid (rata-rata) $\rightarrow$ iterasi hingga konvergen.
+  - **Evaluasi Nilai K:** *Elbow Method* (mencari siku penurunan inersia) dan *Silhouette Score* (kerapian dan keterpisahan antar-klaster).
+  - **Studi Kasus Kredit Koperasi (250 data):** Terpilih $K = 3$ (Profil Kuat, Menengah, Berisiko), divisualisasikan menggunakan reduksi dimensi PCA 2D.
+  - **Link Praktikum:** [Colab K-Means Sesi 9](https://colab.research.google.com/drive/1QU8qccHKObL4PDrdvWQE9COaXT01l-km?usp=sharing).
+
+### 6. Evaluasi & Kuis
+- **Materi:** `SOAL KUIS MACHINE LEARNING.pdf`
+- **Cakupan:** Klasifikasi Supermarket (*Unsupervised*), Prediksi Diabetes (*Supervised*), Lampu Lalu Lintas Pintar (*Reinforcement*), Manfaat EDA, dan Anatomi Node Decision Tree (Deteksi Spam).
 
 ---
 
