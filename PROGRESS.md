@@ -4,11 +4,11 @@
 
 ---
 
-## 📌 Status Terkini (Last Updated: 17 November 2026)
+## 📌 Status Terkini (Last Updated: 24 November 2026)
 - **Pertemuan Terakhir:** Sesi 9 — *Unsupervised Learning: K-Means Clustering*.
-- **Kuis Machine Learning:** Ada file `SOAL KUIS MACHINE LEARNING.pdf` (5 butir soal mencakup tipe ML, EDA, dan Decision Tree).
-- **Tugas Kelompok 5 (Naive Bayes):** **SELESAI (Final siap kumpul/cetak)**.
-- **Fokus Selanjutnya:** Penyelesaian Kuis Machine Learning & Praktikum K-Means Clustering Sesi 9.
+- **Tugas Besar (Tubes) ML:** Masuk tahap perancangan rencana project & slide presentasi.
+- **Topik Terpilih:** **Kesehatan Mental Mahasiswa (*Student Mental Health & Burnout Risk*)**.
+- **Fokus Selanjutnya:** Menentukan jalur pendekatan final (Supervised vs Unsupervised) dan menyusun 6 poin slide presentasi proposal project.
 
 ---
 
@@ -74,6 +74,23 @@
   - Mengikuti struktur template baru dosen (`1. Pendahuluan` s/d `6. Daftar Pustaka`).
   - Dilengkapi 2 gambar visualisasi (Dekomposisi Teorema Bayes & Grafik Distribusi 1D/2D Gaussian) + Tabel Parameter/Hyperparameter.
   - Memenuhi standar margin resmi kampus (Inside 3 cm, Kanan/Atas/Bawah 2.5 cm, TNR 12 pt, Spasi 1.5, Alenia 0.75 cm, Istilah asing *italic*).
+
+### Tugas Besar (Tubes) — Rencana Project & Slide Presentasi
+- **Status:** **Tahap Konsep & Diskusi Matang (Keep Progress)**
+- **Topik Terpilih:** **Kesehatan Mental Mahasiswa (*Student Mental Health & Burnout Risk*)**
+- **Urgensi:** Isu kesehatan mental dan stres akademik di lingkungan kampus yang tinggi namun terhambat stigma sosial, membutuhkan sistem deteksi dini/pemetaan objektif.
+- **Rencana Dataset:** Kaggle (*Student Mental Health Dataset* / *Depression and Anxiety in University Students*).
+- **2 Opsi Jalur yang Dirumuskan:**
+  1. *Jalur Supervised (Rekomendasi):* Prediksi Risiko Depresi/Kecemasan (*Binary Classification: Yes/No*). Algoritma: *Random Forest / Decision Tree / Naive Bayes*.
+  2. *Jalur Unsupervised:* Segmentasi Profil Kerentanan Stres (*Clustering: Klaster Aman, Waspada, Butuh Bimbingan Segera*). Algoritma: *K-Means Clustering*.
+- **Item Slide Wajib yang Disiapkan:**
+  1. Latar belakang masalah
+  2. Tujuan (solusi yang ditawarkan)
+  3. Sumber dataset
+  4. Penjelasan dataset
+  5. Algoritma yang digunakan
+  6. Hasil yang diharapkan
+- **Action Item Berikutnya:** Pilih salah satu jalur (Supervised vs Unsupervised) dan susun draf materi slide presentasi.
 
 ---
 
