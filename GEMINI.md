@@ -29,6 +29,7 @@ D:\HASBI\PERKULIAHAN\ML\
 ├── 02_Praktikum & Dataset/       # File notebook .ipynb, dataset (.csv, .xlsx), dan output visualisasi
 ├── 03_Tugas Laporan Naive Bayes/ # Laporan final kelompok 5, template dosen, dan arsip
 ├── 04_Mata Kuliah Lain/          # Berkas pendukung di luar mata kuliah ML
+├── 05_Rencana Project Tubes ML/  # Berkas proposal tubes (slide presentasi PPT/PDF & draf materi)
 ├── GEMINI.md                     # File instruksi & konteks otomatis workspace ini
 └── PROGRESS.md                   # Catatan progres terkini materi, praktikum, dan tugas
 ```

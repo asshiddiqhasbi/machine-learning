@@ -4,11 +4,15 @@
 
 ---
 
-## 📌 Status Terkini (Last Updated: 24 November 2026)
+## 📌 Status Terkini (Last Updated: 27 November 2026)
 - **Pertemuan Terakhir:** Sesi 9 — *Unsupervised Learning: K-Means Clustering*.
-- **Tugas Besar (Tubes) ML:** Masuk tahap perancangan rencana project & slide presentasi.
-- **Topik Terpilih:** **Kesehatan Mental Mahasiswa (*Student Mental Health & Burnout Risk*)**.
-- **Fokus Selanjutnya:** Menentukan jalur pendekatan final (Supervised vs Unsupervised) dan menyusun 6 poin slide presentasi proposal project.
+- **Tugas Besar (Tubes) ML:** Draf materi 6 poin dan slide presentasi proposal selesai disusun & diarsipkan di folder `05_Rencana Project Tubes ML/`.
+- **Topik Final:** **Sistem Deteksi Dini Risiko Gangguan Kesehatan Mental Mahasiswa Berbasis Machine Learning**.
+- **Pendekatan Terpilih:** *Supervised Learning* (Klasifikasi). Algoritma: *Random Forest Classifier* (utama), *Decision Tree* (pembanding/interpretasi), *Gaussian Naive Bayes* (baseline).
+- **Fokus Selanjutnya (Lanjut di Rumah):**
+  1. Evaluasi & kurasi varian slide presentasi terbaik (`.pptx` / `.pdf`) di folder `05_Rencana Project Tubes ML/`.
+  2. Pengecekan keselarasan konten slide dengan 6 rubrik wajib dosen sebelum presentasi.
+  3. Persiapan pengunduhan dataset Kaggle (*Student Mental Health Dataset*) ke `02_Praktikum & Dataset/` untuk persiapan tahap implementasi & *Exploratory Data Analysis* (EDA).
 
 ---
 
@@ -76,21 +80,32 @@
   - Memenuhi standar margin resmi kampus (Inside 3 cm, Kanan/Atas/Bawah 2.5 cm, TNR 12 pt, Spasi 1.5, Alenia 0.75 cm, Istilah asing *italic*).
 
 ### Tugas Besar (Tubes) — Rencana Project & Slide Presentasi
-- **Status:** **Tahap Konsep & Diskusi Matang (Keep Progress)**
-- **Topik Terpilih:** **Kesehatan Mental Mahasiswa (*Student Mental Health & Burnout Risk*)**
-- **Urgensi:** Isu kesehatan mental dan stres akademik di lingkungan kampus yang tinggi namun terhambat stigma sosial, membutuhkan sistem deteksi dini/pemetaan objektif.
-- **Rencana Dataset:** Kaggle (*Student Mental Health Dataset* / *Depression and Anxiety in University Students*).
-- **2 Opsi Jalur yang Dirumuskan:**
-  1. *Jalur Supervised (Rekomendasi):* Prediksi Risiko Depresi/Kecemasan (*Binary Classification: Yes/No*). Algoritma: *Random Forest / Decision Tree / Naive Bayes*.
-  2. *Jalur Unsupervised:* Segmentasi Profil Kerentanan Stres (*Clustering: Klaster Aman, Waspada, Butuh Bimbingan Segera*). Algoritma: *K-Means Clustering*.
-- **Item Slide Wajib yang Disiapkan:**
-  1. Latar belakang masalah
-  2. Tujuan (solusi yang ditawarkan)
-  3. Sumber dataset
-  4. Penjelasan dataset
-  5. Algoritma yang digunakan
-  6. Hasil yang diharapkan
-- **Action Item Berikutnya:** Pilih salah satu jalur (Supervised vs Unsupervised) dan susun draf materi slide presentasi.
+- **Status:** **Draf Materi & Slide Selesai Disusun (Arsip Siap)**
+- **Folder Penyimpanan:** `05_Rencana Project Tubes ML/`
+- **Topik Terpilih:** **Sistem Deteksi Dini Risiko Gangguan Kesehatan Mental Mahasiswa Berbasis Machine Learning**
+- **Urgensi:** Isu kesehatan mental dan stres akademik di lingkungan kampus yang tinggi namun terhambat stigma sosial, membutuhkan sistem deteksi dini/pemetaan objektif dan privat.
+- **Dataset:** Kaggle (*Student Mental Health Dataset* dipublikasikan oleh Shariful Islam, lisensi CC0: Public Domain).
+- **Pendekatan:** *Supervised Learning* (Klasifikasi Biner & Multikelas).
+  - *Model Utama:* Random Forest Classifier (tahan overfitting, menghasilkan feature importance).
+  - *Model Pembanding:* Decision Tree (interpretable, transparan).
+  - *Model Baseline:* Gaussian Naive Bayes (cepat, selaras dengan tugas sebelumnya).
+- **Cakupan 6 Item Slide Wajib:**
+  1. Latar Belakang Masalah (Stres akademik, stigma sosial, under-reporting, late intervention).
+  2. Tujuan & Solusi (Screening mandiri, pemetaan faktor dominan, rekomendasi pencegahan).
+  3. Sumber Dataset (Kaggle public repository - Shariful Islam).
+  4. Penjelasan Dataset (Fitur demografi, akademik, psikologis, dan rencana data preprocessing).
+  5. Algoritma (Supervised learning: Random Forest, Decision Tree, Naive Bayes).
+  6. Hasil yang Diharapkan (Akurasi $\ge 85\%$, Recall kelas berisiko $\ge 90\%$, feature importance, prototype web screening).
+- **Berkas yang Tersimpan:**
+  - `05_Rencana Project Tubes ML/Materi_Presentasi_Tubes.md` (Dokumentasi teks & prompt AI).
+  - `05_Rencana Project Tubes ML/Deteksi_Dini_Kesehatan_Mental_Mahasiswa.pptx`
+  - `05_Rencana Project Tubes ML/Deteksi_Dini_Kesehatan_Mental_Mahasiswa_(2).pdf`
+  - `05_Rencana Project Tubes ML/Presentasi Deteksi Dini Kesehatan Mental Mahasiswa.pptx`
+  - `05_Rencana Project Tubes ML/Sistem Deteksi Dini Risiko Gangguan Kesehatan Mental Mahasiswa Berbasis Machine Learning.pptx`
+- **Action Item Berikutnya (Lanjut di Rumah):**
+  1. Review dan seleksi varian PPTX/PDF terbaik yang paling representatif.
+  2. Pastikan urutan dan kedalaman slide memenuhi ekspektasi dosen pengampu (Bu Titik Wihayanti).
+  3. Persiapan notebook & download dataset mentah untuk persiapan fase coding.
 
 ---
 
