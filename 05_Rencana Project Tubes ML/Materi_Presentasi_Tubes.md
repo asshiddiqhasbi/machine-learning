@@ -1,22 +1,19 @@
-# 📋 MATERI PRESENTASI RENCANA TUGAS BESAR MACHINE LEARNING
+# 📋 MATERI PRESENTASI RENCANA TUGAS BESAR MACHINE LEARNING (REVISI UNSUPERVISED)
 
-> **Topik:** Sistem Deteksi Dini Risiko Gangguan Kesehatan Mental Mahasiswa Berbasis *Machine Learning*  
+> **Topik:** Pemetaan Profil Kerentanan & Deteksi Dini Risiko Kesehatan Mental Mahasiswa Berbasis *Unsupervised Learning*  
 > **Kelompok:** Kelompok 5 — S1 Informatika, Universitas Ma'soem  
-> **Anggota:** Hasbi As Shiddiq (Ketua), Rizky Septian, Irham Muhamad Syam, Rachman Fauzy  
+> **Anggota:** Hasbi As Shiddiq, Rizky Septian, Irham Muhamad Syam, Rachman Fauzy  
 > **Mata Kuliah:** Machine Learning (Dosen: Titik Wihayanti, S.T., M.Kom.)  
 
 ---
 
-## 🤖 Prompt AI Generator (Agnes AI / Gamma / ChatGPT)
-```text
-Buatkan slide presentasi PowerPoint (PPT) yang profesional, visual, modern, dan terstruktur rapi berdasarkan draf materi di bawah ini. 
-Instruksi desain & penyusunan:
-- Gunakan tata letak (layout) yang variatif antar-slide (gunakan kartu/grid, poin perbandingan, dan diagram alur).
-- Hindari paragraf panjang; utamakan bullet points yang ringkas, tegas, dan berbobot.
-- Gunakan palet warna modern bertema kesehatan & teknologi (nuansa teal/navy/emerald).
-- Buat 1 slide khusus untuk masing-masing topik berikut:
+## 🤖 Prompt Khusus NotebookLM (Untuk Generate Slide Deck Revisi)
+*Cara pakai: Upload file `Materi_Presentasi_Tubes.md` ini sebagai **Source** di NotebookLM, lalu gunakan instruksi di bawah ini pada fitur **Slide Deck** / **Chat**:*
 
-[TEMPELKAN DRAFT MATERI DI BAWAH INI]
+```text
+Buatkan rancangan slide presentasi (Slide Deck) yang profesional, tajam, terstruktur, dan mudah dipahami audiens akademis berdasarkan sumber materi ini.
+Susun mulai dari Slide Pembuka (Judul & Daftar Anggota tanpa label ketua), 6 slide inti (Latar Belakang, Tujuan & Solusi Dua Sisi [Mikro & Makro], Sumber Dataset Indonesia 10.000 baris, Penjelasan Dataset & Preprocessing, Algoritma Unsupervised Learning: K-Means Clustering + PCA, dan Hasil yang Diharapkan: Elbow Method & Silhouette Score), hingga Slide Penutup (Kesimpulan singkat & Terima Kasih / Sesi Tanya Jawab).
+Tonjolkan nilai tambah strategisnya: pendekatan Unsupervised Learning dipilih karena lebih etis (tidak mendiagnosis klinis tanpa label baku, melainkan memetakan profil kerentanan), serta menghasilkan data agregat anonim (privacy-preserving analytics) bagi Universitas, Fakultas, Prodi, dan BK sebagai dasar evaluasi akademik serta perancangan seminar/edukasi tepat sasaran.
 ```
 
 ---
@@ -24,81 +21,75 @@ Instruksi desain & penyusunan:
 ## 📑 Draf Materi Slide Lengkap
 
 ### Slide 1: Judul Rencana Project
-* **Judul Project:** Sistem Deteksi Dini Risiko Gangguan Kesehatan Mental Mahasiswa Berbasis *Machine Learning*
-* **Sub-judul:** Pendekatan *Supervised Learning* untuk Identifikasi Faktor Risiko Akademik dan Psikologis
-* **Mata Kuliah:** Machine Learning
-* **Penyusun:** Kelompok 5 – S1 Informatika, Universitas Ma'soem
-  * Hasbi As Shiddiq (Ketua)
-  * Rizky Septian
-  * Irham Muhamad Syam
-  * Rachman Fauzy
+* **Judul Project:** Pemetaan Profil Kerentanan & Deteksi Dini Risiko Kesehatan Mental Mahasiswa Berbasis *Unsupervised Learning*
+* **Sub-judul:** Pendekatan *K-Means Clustering* untuk Segmentasi Risiko Mahasiswa & Dukungan Keputusan Institusi Kampus
+* **Mata Kuliah:** Machine Learning — Universitas Ma'soem
+* **Penyusun:** Kelompok 5 (Hasbi As Shiddiq, Rizky Septian, Irham Muhamad Syam, Rachman Fauzy)
 
 ---
 
 ### Slide 2: 1. Latar Belakang Masalah
-* **Tingginya Tekanan Mahasiswa:** Beban akademik (SKS, IPK, tugas akhir), adaptasi lingkungan, dan masalah sosio-finansial memicu lonjakan angka stres, kecemasan (*anxiety*), serta depresi.
-* **Fenomena *Under-Reporting* & Stigma:** Mahasiswa enggan melapor atau berkonsultasi ke fasilitas konseling kampus karena stigma sosial dan minimnya saluran pelaporan yang privat.
-* **Keterlambatan Penanganan (*Late Intervention*):** Gangguan psikologis umumnya baru teridentifikasi saat mencapai fase akut (*burnout* berat, penurunan prestasi drastis, hingga putus kuliah).
-* **Urgensi Solusi Digital:** Diperlukan sistem deteksi dini (*early warning system*) yang objektif, aman, anonim, dan proaktif berbasis *Machine Learning* untuk menjangkau mahasiswa sebelum kondisi memburuk.
+* **Tingginya Tekanan Mahasiswa di Indonesia:** Beban akademik (SKS, IPK, skripsi), biaya hidup/UKT, *screen time* berlebih, dan defisit tidur memicu lonjakan stres, kecemasan (*anxiety*), hingga *burnout*.
+* **Fenomena *Under-Reporting* & Stigma:** Lebih dari 56% mahasiswa yang mengalami distres belum pernah mengakses konseling profesional karena malu, takut stigma sosial, atau kendala biaya.
+* **Keterlambatan Penanganan (*Late Intervention*):** Masalah psikologis umumnya baru terdeteksi saat sudah fase akut (*burnout* berat, IPK anjlok, hingga *drop-out*).
+* **Ketiadaan Pemetaan Berbasis Data & Etika Non-Diagnosis:** Kampus membutuhkan alat pemetaan kerentanan yang objektif tanpa melakukan "diagnosis medis sepihak" terhadap mahasiswa.
 
 ---
 
-### Slide 3: 2. Tujuan & Solusi yang Ditawarkan
-* **Solusi yang Diajukan:** Membangun model klasifikasi *Machine Learning* untuk memprediksi tingkat risiko gangguan kesehatan mental mahasiswa berdasarkan pola akademik dan kondisi psikologis.
-* **Tujuan Khusus:**
-  1. **Deteksi Mandiri (*Self-Assessment*):** Memberikan akses penyaringan awal (*screening*) yang cepat, mandiri, dan privat bagi mahasiswa.
-  2. **Identifikasi Faktor Kunci:** Menemukan fitur akademik dan demografis yang paling berkorelasi kuat dengan indikasi depresi dan kecemasan.
-  3. **Rekomendasi Tindakan Terarah:** Menghasilkan rekomendasi awal secara otomatis (panduan *coping mechanism*, teknik relaksasi, hingga rujukan konseling kampus jika berada pada kategori berisiko tinggi).
+### Slide 3: 2. Tujuan, Solusi & Manfaat Strategis (2 Level Dampak)
+* **Solusi Inti:** Membangun sistem *clustering* (*Unsupervised Learning*) untuk mengelompokkan profil kerentanan kesehatan mental mahasiswa secara objektif, anonim, dan *data-driven*.
+* **A. Manfaat bagi Mahasiswa (Level Individu / Mikro):**
+  1. **Deteksi Mandiri (*Self-Screening*):** Mahasiswa dapat mengetahui posisi profil risikonya secara privat dan bebas stigma.
+  2. **Rekomendasi Terarah:** Panduan manajemen stres, perbaikan pola tidur/*screen time*, hingga rujukan konseling kampus jika masuk klaster risiko tinggi.
+* **B. Manfaat bagi Universitas, Fakultas, Prodi, & BK (Level Institusi / Makro):**
+  1. **Evaluasi Akademik & Kurikulum:** Memetakan semester, beban SKS, atau rumpun ilmu mana yang paling banyak masuk klaster rentan sebagai bahan evaluasi dosen wali.
+  2. **Program Edukasi & Seminar Tepat Sasaran:** BK dan kemahasiswaan dapat merancang seminar atau *workshop* spesifik berdasarkan karakteristik pemicu tiap klaster.
+  3. **Jaminan Privasi (*Privacy-Preserving Analytics*):** Kampus hanya menerima **data statistik agregat secara anonim**, sehingga identitas pribadi mahasiswa tetap aman.
 
 ---
 
 ### Slide 4: 3. Sumber Dataset
-* **Nama Dataset:** *Student Mental Health Dataset*
-* **Platform Sumber:** Kaggle Repository (*Open-Source* / *CC0: Public Domain*)
-* **Pengumpul Data:** Shariful Islam (survei terstruktur mahasiswa perguruan tinggi)
-* **Karakteristik Data:**
-  * Data tabular multivariat berbasis survei aktual.
-  * Mencakup perpaduan variabel demografis, rekam jejak akademik, dan respons kondisi psikologis individu.
+* **Nama Dataset:** *Kesehatan Mental Mahasiswa Gen-Z Indonesia 2026* (`indonesia_kesehatan_mental_gen_z_akademik_enriched_2026.csv`)
+* **Platform Sumber:** Kaggle Repository (*Open-Source* / *CC0-1.0 Universal*)
+* **Pengumpul Data:** Luthfi Muthathohirin
+* **Skala & Cakupan:** **10.000 baris observasi mahasiswa aktif** lintas **38 provinsi di Indonesia** dan berbagai rumpun ilmu (IT, Teknik, Ekonomi, Kedokteran, dll.), dengan **0 *missing values***.
 
 ---
 
-### Slide 5: 4. Penjelasan Dataset
-* **Struktur & Tipe Fitur:**
-  * **Fitur Demografi:** `Gender` (Jenis kelamin), `Age` (Usia), `Marital status` (Status pernikahan).
-  * **Fitur Akademik:** `Course` (Jurusan/Program studi), `Your current year of Study` (Tingkat tahun perkuliahan), `What is your CGPA?` (Rentang Indeks Prestasi Kumulatif/IPK).
-  * **Fitur Target/Indikator Psikologis:**
-    * `Do you have Depression?` (Indikasi depresi: Ya/Tidak)
-    * `Do you have Anxiety?` (Indikasi kecemasan: Ya/Tidak)
-    * `Do you have Panic attack?` (Indikasi serangan panik: Ya/Tidak)
-    * `Did you seek any specialist treatment?` (Riwayat konsultasi profesional: Ya/Tidak)
-* **Rencana Pra-pemrosesan Data (*Preprocessing*):**
-  * *Data Cleaning:* Pembersihan inkonsistensi teks dan standardisasi penulisan rentang IPK (*CGPA*).
-  * *Encoding:* Mengubah fitur kategorikal ke representasi numerik menggunakan *Label Encoding* & *One-Hot Encoding*.
-  * *Data Imbalance Handling:* Pengecekan distribusi kelas target; menerapkan metode seperti *SMOTE* jika ditemukan ketimpangan rasio data.
+### Slide 5: 4. Penjelasan Dataset & Rencana *Preprocessing*
+* **Fitur Input yang Digunakan (Tanpa Label Target):**
+  * **Akademik & Finansial:** `semester_studi`, `indeks_prestasi_kumulatif_ipk`, `beban_sks_semester_ini`, `skor_tekanan_finansial` (1–5), `skor_kecemasan_akademik` (1–5).
+  * **Gaya Hidup & Psikososial:** `durasi_layar_harian_jam`, `durasi_tidur_harian_jam`, `skor_tekanan_masa_depan_karir` (1–5), `skor_kesepian_dan_isolasi_sosial` (1–5), `frekuensi_keluhan_somatik_mingguan` (0–7 hari).
+* **Tahapan Pra-pemrosesan (*Preprocessing*):**
+  * *Feature Selection & Drop Label:* Menghapus kolom ID, teks naratif, serta kolom label/turunan (`kategori_keparahan_depresi_kecemasan`, `penalaran_psikologis_cot`, `posterior_confidence`) agar data murni *unlabeled*.
+  * *Encoding:* Mengubah fitur kategorikal (jika diikutsertakan) ke bentuk numerik.
+  * *Feature Scaling (*StandardScaler*):* Menyamakan skala seluruh fitur numerik (karena satuan berbeda: jam, SKS, IPK, skor Likert) agar jarak *Euclidean* pada *K-Means* akurat.
 
 ---
 
 ### Slide 6: 5. Algoritma yang Digunakan
-* **Paradigma:** *Supervised Learning* (Klasifikasi Biner & Multikelas)
-* **Model yang Digunakan & Perbandingannya:**
-  1. **Random Forest Classifier (Model Utama):**
-     * Algoritma *ensemble* berbasis *bagging* pohon keputusan.
-     * **Alasan Pemilihan:** Sangat andal menangani fitur campuran (kategorikal & numerik), tahan terhadap *overfitting*, serta menghasilkan fitur *Feature Importance* untuk menganalisis variabel pemicu utama.
-  2. **Decision Tree (Model Pembanding/Transparansi):**
-     * Model berbasis pohon aturan keputusan (*white-box model*).
-     * **Alasan Pemilihan:** Memberikan alur logika klasifikasi yang transparan dan mudah diinterpretasikan oleh pihak akademisi maupun psikolog.
-  3. **Gaussian Naive Bayes (Model Baseline):**
-     * Algoritma probabilistik berbasis Teorema Bayes dengan asumsi independensi fitur.
-     * **Alasan Pemilihan:** Komputasi ringan, efektif sebagai tolak ukur (*baseline*), serta selaras dengan materi inti tugas kelompok sebelumnya.
+* **Paradigma:** ***Unsupervised Learning*** (*Clustering* — mengelompokkan data berdasarkan kemiripan pola tanpa label target baku).
+* **Mengapa *Unsupervised Learning*?** Lebih etis dan natural untuk kasus *screening* awal karena tidak langsung memvonis/mendiagnosis klinis, melainkan memetakan **profil kerentanan** mahasiswa.
+* **Algoritma Utama:**
+  1. ***K-Means Clustering*:** Mengelompokkan 10.000 mahasiswa berbasis jarak kemiripan (*Euclidean distance*) ke dalam $K$ klaster (misal: *Klaster Aman*, *Klaster Waspada*, *Klaster Berisiko Tinggi*).
+  2. ***Principal Component Analysis* (PCA):** Mereduksi dimensi fitur menjadi 2D untuk memvisualisasikan sebaran dan keterpisahan antar-klaster secara jelas.
 
 ---
 
-### Slide 7: 6. Hasil yang Diharapkan (*Expected Outcome*)
-* **Kinerja & Evaluasi Model:**
-  * Target tingkat akurasi klasifikasi minimal **85%**.
-  * Memprioritaskan nilai ***Recall* tinggi ($\ge 90\%$)** pada kategori berisiko (*High Risk* / *Positive Class*) guna meminimalkan *False Negative* (mencegah mahasiswa berisiko lolos tanpa terdeteksi).
-  * Evaluasi komprehensif menggunakan metrik: *Confusion Matrix*, *Precision*, *Recall*, *F1-Score*, dan kurva *ROC-AUC*.
-* **Luaran Analisis (*Actionable Insights*):**
-  * Matriks *Feature Importance* yang memetakan faktor paling berpengaruh (misal: apakah beban IPK atau tahun studi yang lebih memicu depresi).
-* **Dampak (*Impact*):**
-  * Menghasilkan konsep dasar sistem deteksi dini (*early detection prototype*) yang siap diintegrasikan sebagai modul layanan mahasiswa berbasis data (*data-driven student care*).
+### Slide 7: 6. Hasil yang Diharapkan (*Expected Outcome* & *Impact*)
+* **Evaluasi Kualitas Klaster:**
+  * Menentukan jumlah klaster optimal ($K$) menggunakan ***Elbow Method*** (penurunan inersia/WCSS) dan ***Silhouette Score*** (kerapian serta keterpisahan antar-klaster).
+  * Menghasilkan visualisasi **PCA 2D** yang memperlihatkan batas antar-klaster secara jelas.
+* **Profil Karakteristik & Dampak Institusi:**
+  * Terbentuknya profil jelas tiap klaster (misalnya: Klaster Risiko Tinggi ditandai oleh *screen time* > 9 jam, tidur < 5,5 jam, dan tekanan akademik/finansial tinggi).
+  * Konsep purwarupa (*prototype*) sistem pemetaan mandiri mahasiswa sekaligus *dashboard* analitik anonim bagi Universitas, Fakultas, Prodi, dan BK untuk evaluasi akademik serta perancangan seminar edukasi.
+
+---
+
+### Slide 8: Penutup
+* **Kesimpulan Singkat:**
+  * Penerapan ***Unsupervised Learning* (*K-Means Clustering*)** pada 10.000 data mahasiswa Indonesia memungkinkan pemetaan profil kerentanan kesehatan mental secara objektif, etis, dan anonim.
+  * Sinergi manfaat di level **individu** (*self-screening*) dan **institusi** (evaluasi Prodi/Fakultas/BK berbasis data agregat anonim) mewujudkan perlindungan mahasiswa yang proaktif dan berbasis data (*Data-Driven Student Care*).
+* **Penutup:**
+  * **Terima Kasih** atas perhatiannya.
+  * **Sesi Diskusi & Tanya Jawab** (Kelompok 5 — S1 Informatika, Universitas Ma'soem).

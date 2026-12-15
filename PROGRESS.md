@@ -4,15 +4,22 @@
 
 ---
 
-## 📌 Status Terkini (Last Updated: 27 November 2026)
-- **Pertemuan Terakhir:** Sesi 9 — *Unsupervised Learning: K-Means Clustering*.
-- **Tugas Besar (Tubes) ML:** Draf materi 6 poin dan slide presentasi proposal selesai disusun & diarsipkan di folder `05_Rencana Project Tubes ML/`.
-- **Topik Final:** **Sistem Deteksi Dini Risiko Gangguan Kesehatan Mental Mahasiswa Berbasis Machine Learning**.
-- **Pendekatan Terpilih:** *Supervised Learning* (Klasifikasi). Algoritma: *Random Forest Classifier* (utama), *Decision Tree* (pembanding/interpretasi), *Gaussian Naive Bayes* (baseline).
-- **Fokus Selanjutnya (Lanjut di Rumah):**
-  1. Evaluasi & kurasi varian slide presentasi terbaik (`.pptx` / `.pdf`) di folder `05_Rencana Project Tubes ML/`.
-  2. Pengecekan keselarasan konten slide dengan 6 rubrik wajib dosen sebelum presentasi.
-  3. Persiapan pengunduhan dataset Kaggle (*Student Mental Health Dataset*) ke `02_Praktikum & Dataset/` untuk persiapan tahap implementasi & *Exploratory Data Analysis* (EDA).
+## 📌 Status Terkini (Last Updated: 15 Desember 2026)
+- **Pertemuan Terakhir:** Sesi 13 — Pengerjaan Template Proyek ML Kelompok & Pengecekan Dataset (`App.py`).
+- **Tugas Besar (Tubes) ML:**
+  - Pendekatan final (sesuai masukan dosen): ***Supervised Learning* (Klasifikasi)** dengan target `kategori_keparahan_depresi_kecemasan` (4 kelas).
+  - Dataset utama bersih: `indonesia_kesehatan_mental_gen_z_akademik_enriched_2026_2.csv` (10.000 baris × 29 kolom, 0 *missing values*).
+  - Skrip pengecekan dataset (`App.py`) selesai & berjalan bersih.
+  - Notebook Colab Kelompok 5:
+    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5.ipynb` (baseline awal)
+    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_Rapi.ipynb` (versi modular per sel & Markdown)
+    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_v2.ipynb` (versi optimasi: pengurangan 11 fitur anti-*data leakage*, kurasi 9 fitur di 3.5, `class_weight="balanced"`, metrik fokus `Berat / Kritis`, & grafik *Feature Importance* *Random Forest*)
+  - **Link Colab/Drive Kelompok 5:** [Notebook Awal](https://drive.google.com/file/d/1blhm3E_PGfS-ea4wXVyL9KwPY3HJfl-2/view?usp=sharing) | [Notebook Rapi](https://drive.google.com/file/d/1dxlaLN_Qb-vdclMI_AZChHlcL6aXahK-/view?usp=sharing).
+- **Tugas Minggu Depan:**
+  1. Menentukan bagian data yang *outlier*: mana yang harus ditangani dan mana yang tidak harus ditangani (beserta alasannya).
+- **Fokus Selanjutnya:**
+  1. Mengunggah `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_v2.ipynb` dan dataset utuh **10.000 baris** (`indonesia_kesehatan_mental_gen_z_akademik_enriched_2026_2.csv`) ke Google Colab lalu menjalankannya (*Run All*).
+  2. Menganalisis hasil akurasi murni, *Recall* kelas `Berat / Kritis`, serta *Top 10 Feature Importance* setelah *data leakage* dibersihkan.
 
 ---
 
@@ -62,7 +69,17 @@
   - **Studi Kasus Kredit Koperasi (250 data):** Terpilih $K = 3$ (Profil Kuat, Menengah, Berisiko), divisualisasikan menggunakan reduksi dimensi PCA 2D.
   - **Link Praktikum:** [Colab K-Means Sesi 9](https://colab.research.google.com/drive/1QU8qccHKObL4PDrdvWQE9COaXT01l-km?usp=sharing).
 
-### 6. Evaluasi & Kuis
+### 6. Sesi 12 — Membagi Data, Melatih Model, dan Mengevaluasi Model
+- **Status:** Selesai dipelajari (teori & dataset lokal).
+- **Materi:** `01_Materi Perkuliahan/Sesi12_Membagi_Data_Melatih_dan_Menilai_Model.pdf`
+- **Dataset:** `02_Praktikum & Dataset/dataset_kelayakan_kredit.csv` (1.200 baris × 10 kolom, rasio kelas 70:30).
+- **Link Praktikum:** [Colab Sesi 12 — praktikum_kelayakan_kredit (4).ipynb](https://colab.research.google.com/drive/1Zq1mMqmtmWIhsyuseIbuS1NCPVCfF3OM?usp=sharing).
+- **Poin Kunci:**
+  - **Train/Test Split:** Menghindari *Overfitting* dan *Data Leakage* (3 metode: Acak 80:20 / 60:20:20, Stratifikasi + 5-Fold Cross Validation, dan Time Series).
+  - **3 Model Klasifikasi:** *Decision Tree* (*white-box*), *SVM* (wajib normalisasi/standarisasi fitur), dan *Naive Bayes*.
+  - **Evaluasi Model:** *Confusion Matrix* (`TP`, `FP`, `FN`, `TN`), *Accuracy*, *Precision*, *Recall*, *F1-Score*, dan *ROC-AUC*.
+
+### 7. Evaluasi & Kuis
 - **Materi:** `SOAL KUIS MACHINE LEARNING.pdf`
 - **Cakupan:** Klasifikasi Supermarket (*Unsupervised*), Prediksi Diabetes (*Supervised*), Lampu Lalu Lintas Pintar (*Reinforcement*), Manfaat EDA, dan Anatomi Node Decision Tree (Deteksi Spam).
 
