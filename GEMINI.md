@@ -14,6 +14,7 @@
 - **Peran:** AI Pair Programmer & Academic Guider resmi untuk mata kuliah Machine Learning.
 - **Gaya Respon:**
   - Efektif, lugas, dan *to-the-point* (tanpa basa-basi atau teori berulang yang tidak ditanyakan).
+  - Hindari pola tulisan *AI slop*, khususnya **jangan gunakan *em-dash* (`—`) maupun *en-dash* (`–`)**; gunakan tanda hubung biasa (`-`), titik dua (`:`), koma, atau tanda kurung.
   - Pahami bobot pertanyaan: pertanyaan cepat dijawab ringkas, studi kasus/analisis dijawab terstruktur dan mendalam.
   - Format jawaban menggunakan GitHub Flavored Markdown yang rapi.
 - **Standar Format Penulisan Akademis (Format Kampus):**
@@ -25,11 +26,10 @@
 ## 3. Peta Struktur Folder
 ```text
 D:\HASBI\PERKULIAHAN\ML\
-├── 01_Materi Perkuliahan/      # Slide PPT & PDF resmi dari dosen (Sesi 1 s/d Sesi 6)
-├── 02_Praktikum & Dataset/       # File notebook .ipynb, dataset (.csv, .xlsx), dan output visualisasi
+├── 01_Materi Perkuliahan/      # Slide, PDF, soal kuis, diagram pipeline, & template dosen
+├── 02_Praktikum & Dataset/       # Notebook praktikum kelas & dataset latihan
 ├── 03_Tugas Laporan Naive Bayes/ # Laporan final kelompok 5, template dosen, dan arsip
-├── 04_Mata Kuliah Lain/          # Berkas pendukung di luar mata kuliah ML
-├── 05_Rencana Project Tubes ML/  # Berkas proposal tubes (slide presentasi PPT/PDF & draf materi)
+├── 05_Rencana Project Tubes ML/  # Proyek Tugas Besar ML (Dataset, Dokumen, Model, Slide, Notebook v2 & v3)
 ├── GEMINI.md                     # File instruksi & konteks otomatis workspace ini
 └── PROGRESS.md                   # Catatan progres terkini materi, praktikum, dan tugas
 ```

@@ -4,22 +4,20 @@
 
 ---
 
-## 📌 Status Terkini (Last Updated: 15 Desember 2026)
-- **Pertemuan Terakhir:** Sesi 13 — Pengerjaan Template Proyek ML Kelompok & Pengecekan Dataset (`App.py`).
+## 📌 Status Terkini (Last Updated: 22 Desember 2026)
+- **Pertemuan Terakhir:** Sesi 13-14: Analisis *Outlier* berbasis logika domain, *Feature Reduction*, dan kelengkapan pipeline ML (Tahap 0 sampai 11).
 - **Tugas Besar (Tubes) ML:**
-  - Pendekatan final (sesuai masukan dosen): ***Supervised Learning* (Klasifikasi)** dengan target `kategori_keparahan_depresi_kecemasan` (4 kelas).
-  - Dataset utama bersih: `indonesia_kesehatan_mental_gen_z_akademik_enriched_2026_2.csv` (10.000 baris × 29 kolom, 0 *missing values*).
-  - Skrip pengecekan dataset (`App.py`) selesai & berjalan bersih.
-  - Notebook Colab Kelompok 5:
-    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5.ipynb` (baseline awal)
-    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_Rapi.ipynb` (versi modular per sel & Markdown)
-    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_v2.ipynb` (versi optimasi: pengurangan 11 fitur anti-*data leakage*, kurasi 9 fitur di 3.5, `class_weight="balanced"`, metrik fokus `Berat / Kritis`, & grafik *Feature Importance* *Random Forest*)
+  - Pendekatan final: *Supervised Learning* (Klasifikasi 4 kelas) dengan target `kategori_keparahan_depresi_kecemasan`.
+  - Dataset utama bersih: `05_Rencana Project Tubes ML/Dataset/indonesia_kesehatan_mental_gen_z_akademik_enriched_2026_2.csv` (10.000 baris x 29 kolom, 0 *missing values*).
+  - Analisis *outlier* selesai: seluruh *outlier* IQR pada 6 fitur utama dipertahankan (`PENANGANAN_OUTLIER = "biarkan"`) karena masih dalam batas realita mahasiswa (`ATURAN_WAJAR`).
+  - Notebook aktif di `05_Rencana Project Tubes ML/`:
+    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_v2.ipynb` (Tahap 0-8 + Kurva ROC OvR + ToC rapi).
+    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_v3_Lengkap.ipynb` (Lengkap Tahap 0-11: Optimasi GridSearchCV, Pemilihan Model Terbaik `SVM (Tuned)` dengan Akurasi 91,8% & Recall Kritis 95,1%, serta Deployment `.joblib` + simulasi prediksi mahasiswa baru).
+  - Artefak model tersimpan: `05_Rencana Project Tubes ML/Model/model_kesehatan_mental_terbaik.joblib`.
   - **Link Colab/Drive Kelompok 5:** [Notebook Awal](https://drive.google.com/file/d/1blhm3E_PGfS-ea4wXVyL9KwPY3HJfl-2/view?usp=sharing) | [Notebook Rapi](https://drive.google.com/file/d/1dxlaLN_Qb-vdclMI_AZChHlcL6aXahK-/view?usp=sharing).
-- **Tugas Minggu Depan:**
-  1. Menentukan bagian data yang *outlier*: mana yang harus ditangani dan mana yang tidak harus ditangani (beserta alasannya).
 - **Fokus Selanjutnya:**
-  1. Mengunggah `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_v2.ipynb` dan dataset utuh **10.000 baris** (`indonesia_kesehatan_mental_gen_z_akademik_enriched_2026_2.csv`) ke Google Colab lalu menjalankannya (*Run All*).
-  2. Menganalisis hasil akurasi murni, *Recall* kelas `Berat / Kritis`, serta *Top 10 Feature Importance* setelah *data leakage* dibersihkan.
+  1. Review visualisasi hasil akhir `v3_Lengkap.ipynb` di VS Code atau Google Colab.
+  2. Jika diperlukan deployment antarmuka web (misalnya Streamlit/Gradio), tinggal panggil file `.joblib` yang sudah tersedia di folder `Model/`.
 
 ---
 
