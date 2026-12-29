@@ -15,8 +15,8 @@
   - **Model Terbaik:** `SVM (Tuned, C=2.0)` dengan **Akurasi Uji 91,8%**, **F1 Macro 90,8%**, **Recall Kelas `Berat / Kritis` 95,1%**, **ROC AUC 0,990**, dan status **WAJAR** (selisih latih-uji 0,062).
   - **Artefak Model:** `04_Proyek_Tubes_ML/Model/model_kesehatan_mental_terbaik.joblib` (1.497,7 KB).
   - **Dokumen Informasi Komprehensif (Format Kampus):** `04_Proyek_Tubes_ML/Informasi_Lengkap_Proyek_ML_Kelompok5.docx` (8 Bab lengkap dari titik 0, *EDA*, *outlier*, komparasi model, *deployment*, pembagian peran tim, hingga Q&A dosen).
-  - **Aplikasi Web Demo Interaktif (*Streamlit*):** `04_Proyek_Tubes_ML/app.py` (3 Tab: Skrining Mandiri dengan 3 Preset Demo, Evaluasi & Performa Model, serta Dashboard Analitik Anonim 10.000 Mahasiswa).
-    - Cara menjalankan: `cd 04_Proyek_Tubes_ML` lalu `python -m streamlit run app.py`.
+  - **Aplikasi Web Demo Interaktif (*Streamlit*):** `04_Proyek_Tubes_ML/app.py` (3 Tab: Skrining Mandiri dengan 3 Preset Demo, Evaluasi & Performa Model, serta Dashboard Analitik Anonim 10.000 Mahasiswa) - **SUDAH LIVE di Streamlit Community Cloud**.
+    - Cara menjalankan lokal: klik 2x `04_Proyek_Tubes_ML/jalankan_demo.bat` atau `python -m streamlit run app.py`.
 - **Fokus Selanjutnya (Sesi Offline Besok):**
   1. Demonstrasikan notebook final dan aplikasi web *Streamlit* (`app.py`) di kelas.
   2. Gunakan `Informasi_Lengkap_Proyek_ML_Kelompok5.docx` sebagai pegangan pembagian peran 4 anggota dan tanya jawab (Q&A) dosen.
@@ -61,8 +61,11 @@
 - **Dataset:** `02_Praktikum_dan_Dataset/dataset_kelayakan_kredit.csv`
 - **Link Praktikum:** [Colab Sesi 12](https://colab.research.google.com/drive/1Zq1mMqmtmWIhsyuseIbuS1NCPVCfF3OM?usp=sharing).
 
-### 7. Sesi 13-14 - Template Proyek ML & Finishing Tugas Besar
-- **Materi:** `01_Materi_Perkuliahan/Sesi_13_Template_Proyek_ML.ipynb` & `01_Materi_Perkuliahan/Simulasi_dan_Diagram/Data_Pipeline_Pengembangan_Model_ML.jpeg`
+### 7. Sesi 13-15 - Template Proyek ML, Optimasi & Deployment Model
+- **Materi:**
+  - `01_Materi_Perkuliahan/Sesi_13_Template_Proyek_ML.ipynb`
+  - `01_Materi_Perkuliahan/Sesi_15_Optimasi_dan_Deployment_Model.pdf`
+  - `01_Materi_Perkuliahan/Simulasi_dan_Diagram/Data_Pipeline_Pengembangan_Model_ML.jpeg`
 - **Catatan & Evaluasi:** `01_Materi_Perkuliahan/Catatan_dan_Evaluasi/` (`Ringkasan_Catatan_Kuliah_ML_Hasbi.docx`, `Soal_Kuis_Machine_Learning.pdf`, `Catatan_Foto_Kuliah_2026-10-06.jpeg`).
 
 ---
