@@ -1,0 +1,101 @@
+jenjang_dan_rumpun_studi,status_perguruan_tinggi,semester_studi,golongan_ukt,indeks_prestasi_kumulatif_ipk,beban_sks_semester_ini,durasi_layar_harian_jam,durasi_tidur_harian_jam,kondisi_tempat_tinggal,pengeluaran_bulanan_total_idr,aktivitas_pekerjaan_sampingan,skor_tekanan_finansial,skor_kecemasan_akademik,skor_tekanan_masa_depan_karir,skor_kesepian_dan_isolasi_sosial,frekuensi_keluhan_somatik_mingguan,akses_layanan_konseling
+Ilmu Komputer & IT,PTN BLU / Satker,7,UKT Golongan 7-8 (> Rp 9jt),3.01,22,7.0,3.2,Kost Sendiri,4050000,Tidak Bekerja / Fokus Kuliah,5,5,5,4,6,Belum Pernah Karena Malu / Takut Stigma
+Teknik & Rekayasa,Perguruan Tinggi Keagamaan,2,UKT Golongan 1-2 (Rp 500rb - 1jt),3.41,18,8.7,6.9,Kontrakan Bersama Teman,5350000,Tidak Bekerja / Fokus Kuliah,1,2,2,1,1,Belum Pernah Karena Kendala Biaya
+Teknik & Rekayasa,PTS Akreditasi Unggul,4,UKT Golongan 3-4 (Rp 2jt - 4jt),3.62,23,7.3,7.8,Kost Sendiri,4700000,Tidak Bekerja / Fokus Kuliah,3,1,1,3,1,Belum Pernah Karena Kendala Biaya
+Ekonomi & Bisnis,PTS Akreditasi Unggul,9,UKT Golongan 3-4 (Rp 2jt - 4jt),3.22,6,8.5,6.7,Tinggal Bersama Orang Tua,2600000,Ojek Online / Kurir Logistik,2,3,3,1,1,Pernah Konseling Psikolog Kampus
+Ekonomi & Bisnis,Politeknik Negeri / Vokasi,8,UKT Golongan 7-8 (> Rp 9jt),3.11,17,9.8,3.6,Kost Sendiri,1950000,Usaha Online / Jualan Medsos,5,4,4,4,3,Belum Pernah Karena Kendala Biaya
+Ilmu Sosial & Politik,PTN Badan Hukum (PTN-BH),6,Penerima Beasiswa KIP-Kuliah / Penuh,3.52,22,11.9,5.2,Kontrakan Bersama Teman,4200000,Tidak Bekerja / Fokus Kuliah,3,1,4,2,0,Belum Pernah Karena Kendala Biaya
+MIPA & Sains Murni,PTN BLU / Satker,6,Penerima Beasiswa KIP-Kuliah / Penuh,3.77,23,10.6,6.4,Kost Sendiri,2550000,Ojek Online / Kurir Logistik,2,3,3,2,0,Konseling Komunitas / Teman Sebaya
+Ilmu Komputer & IT,PTN BLU / Satker,5,Penerima Beasiswa KIP-Kuliah / Penuh,2.83,18,10.0,4.7,Kost Sendiri,6650000,Tidak Bekerja / Fokus Kuliah,3,4,5,5,5,Pernah Konseling Psikolog Kampus
+Teknik & Rekayasa,PTS Akreditasi Unggul,6,UKT Golongan 7-8 (> Rp 9jt),3.13,20,11.2,5.6,Kost Sendiri,5050000,Ojek Online / Kurir Logistik,5,3,5,3,3,Pernah Konseling Telemedisin Online
+Teknik & Rekayasa,PTN Badan Hukum (PTN-BH),4,UKT Golongan 1-2 (Rp 500rb - 1jt),3.81,23,5.1,7.3,Tinggal Bersama Orang Tua,1500000,Tidak Bekerja / Fokus Kuliah,3,3,3,1,0,Pernah Konseling Telemedisin Online
+Ilmu Komputer & IT,Perguruan Tinggi Keagamaan,12,Penerima Beasiswa KIP-Kuliah / Penuh,3.17,6,8.6,7.0,Asrama Mahasiswa,2450000,Tidak Bekerja / Fokus Kuliah,3,4,5,4,5,Belum Pernah Karena Kendala Biaya
+Pendidikan & Keguruan,PTN Badan Hukum (PTN-BH),8,UKT Golongan 3-4 (Rp 2jt - 4jt),2.98,17,9.2,5.8,Kontrakan Bersama Teman,1650000,Freelance / Desain / Coding,5,5,5,3,7,Belum Pernah Karena Malu / Takut Stigma
+Ilmu Sosial & Politik,PTN BLU / Satker,10,UKT Golongan 3-4 (Rp 2jt - 4jt),3.37,6,6.3,5.0,Tinggal Bersama Orang Tua,1250000,Usaha Online / Jualan Medsos,2,5,4,3,3,Pernah Konseling Psikolog Kampus
+Kedokteran & Kesehatan,PTN BLU / Satker,11,UKT Golongan 5-6 (Rp 5jt - 8jt),3.4,10,11.6,6.2,Kontrakan Bersama Teman,6500000,Kerja Part-Time F&B / Ritel,4,2,4,2,3,Belum Pernah Karena Malu / Takut Stigma
+Pendidikan & Keguruan,PTN Badan Hukum (PTN-BH),4,UKT Golongan 3-4 (Rp 2jt - 4jt),3.21,21,7.3,6.9,Kontrakan Bersama Teman,6800000,Tidak Bekerja / Fokus Kuliah,3,5,3,2,3,Pernah Konseling Telemedisin Online
+Ilmu Sosial & Politik,PTN BLU / Satker,3,UKT Golongan 7-8 (> Rp 9jt),3.27,19,10.0,5.3,Tinggal Bersama Orang Tua,1100000,Kerja Part-Time F&B / Ritel,4,2,4,5,4,Belum Pernah Karena Malu / Takut Stigma
+Pendidikan & Keguruan,PTN Badan Hukum (PTN-BH),9,UKT Golongan 7-8 (> Rp 9jt),3.13,10,4.1,6.4,Kost Sendiri,4050000,Tidak Bekerja / Fokus Kuliah,4,4,5,2,3,Belum Pernah Karena Kendala Biaya
+Ilmu Sosial & Politik,PTN Badan Hukum (PTN-BH),6,Penerima Beasiswa KIP-Kuliah / Penuh,2.98,19,9.2,6.4,Kontrakan Bersama Teman,4950000,Kerja Part-Time F&B / Ritel,1,2,4,3,1,Belum Pernah Karena Malu / Takut Stigma
+Pendidikan & Keguruan,PTN Badan Hukum (PTN-BH),7,UKT Golongan 5-6 (Rp 5jt - 8jt),3.08,16,6.2,6.6,Kost Sendiri,6050000,Tidak Bekerja / Fokus Kuliah,2,5,3,3,2,Pernah Konseling Telemedisin Online
+Teknik & Rekayasa,PTN BLU / Satker,4,UKT Golongan 3-4 (Rp 2jt - 4jt),3.11,19,10.7,5.1,Tinggal Bersama Orang Tua,1950000,Kerja Part-Time F&B / Ritel,1,2,2,3,0,Belum Pernah Karena Kendala Biaya
+Hukum,PTN Badan Hukum (PTN-BH),6,UKT Golongan 5-6 (Rp 5jt - 8jt),2.89,23,9.3,5.4,Tinggal Bersama Orang Tua,1400000,Usaha Online / Jualan Medsos,5,5,5,3,7,Belum Pernah Karena Malu / Takut Stigma
+Hukum,PTN BLU / Satker,10,Penerima Beasiswa KIP-Kuliah / Penuh,3.6,14,8.9,5.9,Kost Sendiri,3800000,Kerja Part-Time F&B / Ritel,4,4,3,2,1,Belum Pernah Karena Kendala Biaya
+Kedokteran & Kesehatan,Perguruan Tinggi Keagamaan,11,Penerima Beasiswa KIP-Kuliah / Penuh,2.96,10,5.6,7.0,Kontrakan Bersama Teman,5800000,Freelance / Desain / Coding,2,1,2,3,0,Pernah Konseling Psikolog Kampus
+Hukum,PTS Akreditasi Unggul,7,UKT Golongan 7-8 (> Rp 9jt),3.0,17,5.1,7.6,Kost Sendiri,6650000,Tidak Bekerja / Fokus Kuliah,3,4,4,4,2,Belum Pernah Karena Malu / Takut Stigma
+Teknik & Rekayasa,PTS Akreditasi Unggul,6,UKT Golongan 5-6 (Rp 5jt - 8jt),3.69,22,7.7,7.5,Tinggal Bersama Orang Tua,750000,Tidak Bekerja / Fokus Kuliah,5,5,5,2,6,Belum Pernah Karena Kendala Biaya
+MIPA & Sains Murni,PTN BLU / Satker,11,UKT Golongan 5-6 (Rp 5jt - 8jt),4.0,14,10.8,7.3,Kontrakan Bersama Teman,1900000,Tidak Bekerja / Fokus Kuliah,3,1,5,1,2,Belum Pernah Karena Malu / Takut Stigma
+Hukum,PTN BLU / Satker,3,UKT Golongan 5-6 (Rp 5jt - 8jt),2.83,20,5.8,6.7,Kost Sendiri,6850000,Usaha Online / Jualan Medsos,2,1,4,3,0,Pernah Konseling Psikolog Kampus
+Ilmu Komputer & IT,PTN Badan Hukum (PTN-BH),8,UKT Golongan 5-6 (Rp 5jt - 8jt),3.49,22,4.9,6.6,Kontrakan Bersama Teman,4250000,Kerja Part-Time F&B / Ritel,4,5,4,3,6,Belum Pernah Karena Malu / Takut Stigma
+Ekonomi & Bisnis,PTS Akreditasi Unggul,2,UKT Golongan 3-4 (Rp 2jt - 4jt),3.74,20,12.2,6.4,Kost Sendiri,7000000,Ojek Online / Kurir Logistik,3,2,2,5,2,Belum Pernah Karena Kendala Biaya
+Hukum,PTN BLU / Satker,4,UKT Golongan 7-8 (> Rp 9jt),3.11,21,11.7,5.1,Kontrakan Bersama Teman,5050000,Tidak Bekerja / Fokus Kuliah,4,1,4,1,1,Pernah Konseling Psikolog Kampus
+Ilmu Komputer & IT,PTS Akreditasi Unggul,2,UKT Golongan 3-4 (Rp 2jt - 4jt),3.13,16,9.8,6.0,Kontrakan Bersama Teman,6400000,Tidak Bekerja / Fokus Kuliah,4,2,1,3,1,Konseling Komunitas / Teman Sebaya
+Ekonomi & Bisnis,PTN BLU / Satker,7,UKT Golongan 1-2 (Rp 500rb - 1jt),3.07,17,10.3,4.7,Kost Sendiri,2450000,Ojek Online / Kurir Logistik,1,3,4,3,2,Konseling Komunitas / Teman Sebaya
+Teknik & Rekayasa,PTN Badan Hukum (PTN-BH),6,UKT Golongan 7-8 (> Rp 9jt),3.5,23,12.1,6.9,Tinggal Bersama Orang Tua,1750000,Tidak Bekerja / Fokus Kuliah,3,3,5,1,3,Pernah Konseling Psikolog Kampus
+Teknik & Rekayasa,PTN Badan Hukum (PTN-BH),8,UKT Golongan 5-6 (Rp 5jt - 8jt),3.41,20,14.0,5.8,Kost Sendiri,2150000,Ojek Online / Kurir Logistik,5,3,4,5,6,Pernah Konseling Psikolog Kampus
+Hukum,PTN Badan Hukum (PTN-BH),8,UKT Golongan 3-4 (Rp 2jt - 4jt),3.38,16,8.0,6.3,Asrama Mahasiswa,4500000,Usaha Online / Jualan Medsos,5,4,5,1,2,Belum Pernah Karena Malu / Takut Stigma
+Ekonomi & Bisnis,PTN BLU / Satker,6,UKT Golongan 1-2 (Rp 500rb - 1jt),3.12,19,7.2,6.7,Kost Sendiri,4200000,Tidak Bekerja / Fokus Kuliah,3,2,4,2,3,Pernah Konseling Telemedisin Online
+Ilmu Sosial & Politik,PTN Badan Hukum (PTN-BH),9,UKT Golongan 3-4 (Rp 2jt - 4jt),3.16,6,6.9,4.4,Kost Sendiri,3200000,Freelance / Desain / Coding,3,4,5,3,2,Konseling Komunitas / Teman Sebaya
+Ilmu Sosial & Politik,PTN Badan Hukum (PTN-BH),3,UKT Golongan 1-2 (Rp 500rb - 1jt),2.91,19,14.5,6.0,Kost Sendiri,6700000,Tidak Bekerja / Fokus Kuliah,5,5,2,5,5,Pernah Konseling Psikolog Kampus
+Kedokteran & Kesehatan,PTS Akreditasi Unggul,7,UKT Golongan 5-6 (Rp 5jt - 8jt),3.66,23,8.3,3.8,Kost Sendiri,3550000,Tidak Bekerja / Fokus Kuliah,4,3,4,3,3,Konseling Komunitas / Teman Sebaya
+Sastra & Seni Desain,PTS Akreditasi Unggul,8,UKT Golongan 5-6 (Rp 5jt - 8jt),3.64,19,11.2,5.1,Tinggal Bersama Orang Tua,900000,Kerja Part-Time F&B / Ritel,5,5,5,1,5,Pernah Konseling Psikolog Kampus
+Ilmu Sosial & Politik,Politeknik Negeri / Vokasi,9,UKT Golongan 7-8 (> Rp 9jt),3.36,14,5.7,5.9,Kost Sendiri,4550000,Kerja Part-Time F&B / Ritel,4,4,5,5,7,Belum Pernah Karena Kendala Biaya
+Ilmu Komputer & IT,PTN BLU / Satker,3,Penerima Beasiswa KIP-Kuliah / Penuh,3.06,19,10.8,6.8,Kost Sendiri,3200000,Tidak Bekerja / Fokus Kuliah,1,2,1,3,0,Belum Pernah Karena Malu / Takut Stigma
+Ilmu Komputer & IT,PTS Akreditasi Unggul,5,UKT Golongan 3-4 (Rp 2jt - 4jt),3.05,20,5.1,6.3,Kontrakan Bersama Teman,5050000,Tidak Bekerja / Fokus Kuliah,3,2,3,1,0,Konseling Komunitas / Teman Sebaya
+Pendidikan & Keguruan,PTN Badan Hukum (PTN-BH),8,Penerima Beasiswa KIP-Kuliah / Penuh,3.32,19,7.7,7.7,Kost Sendiri,3900000,Tidak Bekerja / Fokus Kuliah,2,5,4,3,4,Konseling Komunitas / Teman Sebaya
+Teknik & Rekayasa,PTN BLU / Satker,10,UKT Golongan 5-6 (Rp 5jt - 8jt),3.2,10,5.2,5.9,Kost Sendiri,6600000,Kerja Part-Time F&B / Ritel,3,5,5,3,4,Konseling Komunitas / Teman Sebaya
+Ekonomi & Bisnis,PTN BLU / Satker,3,Penerima Beasiswa KIP-Kuliah / Penuh,3.06,24,8.0,6.2,Kost Sendiri,5650000,Freelance / Desain / Coding,3,1,1,2,0,Belum Pernah Karena Kendala Biaya
+Ilmu Komputer & IT,PTS Akreditasi Unggul,11,UKT Golongan 1-2 (Rp 500rb - 1jt),3.63,10,11.1,6.5,Rumah Saudara/Kerabat,1900000,Tidak Bekerja / Fokus Kuliah,5,2,4,2,1,Belum Pernah Karena Malu / Takut Stigma
+Ilmu Sosial & Politik,PTN Badan Hukum (PTN-BH),7,UKT Golongan 5-6 (Rp 5jt - 8jt),3.58,22,9.2,5.2,Tinggal Bersama Orang Tua,1900000,Freelance / Desain / Coding,5,3,4,1,4,Belum Pernah Karena Kendala Biaya
+Teknik & Rekayasa,PTN Badan Hukum (PTN-BH),4,UKT Golongan 5-6 (Rp 5jt - 8jt),2.97,24,7.7,7.6,Kost Sendiri,5950000,Kerja Part-Time F&B / Ritel,3,1,2,3,0,Pernah Konseling Psikolog Kampus
+Ekonomi & Bisnis,PTN Badan Hukum (PTN-BH),13,UKT Golongan 1-2 (Rp 500rb - 1jt),3.16,14,9.4,5.2,Kost Sendiri,3200000,Kerja Part-Time F&B / Ritel,4,3,5,3,4,Konseling Komunitas / Teman Sebaya
+Pendidikan & Keguruan,Politeknik Negeri / Vokasi,4,UKT Golongan 5-6 (Rp 5jt - 8jt),2.91,16,8.3,6.6,Kost Sendiri,5150000,Usaha Online / Jualan Medsos,5,2,3,3,1,Belum Pernah Karena Malu / Takut Stigma
+Teknik & Rekayasa,PTN BLU / Satker,3,UKT Golongan 5-6 (Rp 5jt - 8jt),2.91,17,8.9,5.5,Kontrakan Bersama Teman,7350000,Usaha Online / Jualan Medsos,4,1,2,2,0,Belum Pernah Karena Malu / Takut Stigma
+Ekonomi & Bisnis,PTS Akreditasi Unggul,10,UKT Golongan 5-6 (Rp 5jt - 8jt),2.91,8,10.0,5.7,Kontrakan Bersama Teman,6250000,Tidak Bekerja / Fokus Kuliah,4,4,5,3,7,Konseling Komunitas / Teman Sebaya
+Hukum,PTS Akreditasi Unggul,3,UKT Golongan 3-4 (Rp 2jt - 4jt),3.62,20,8.4,6.4,Kost Sendiri,2950000,Tidak Bekerja / Fokus Kuliah,2,5,4,4,1,Pernah Konseling Telemedisin Online
+Ilmu Komputer & IT,PTN Badan Hukum (PTN-BH),7,UKT Golongan 5-6 (Rp 5jt - 8jt),3.26,16,7.5,6.7,Kost Sendiri,6750000,Tidak Bekerja / Fokus Kuliah,3,4,4,2,2,Pernah Konseling Psikolog Kampus
+Ilmu Sosial & Politik,PTN BLU / Satker,8,UKT Golongan 3-4 (Rp 2jt - 4jt),3.15,21,8.1,4.4,Rumah Saudara/Kerabat,1750000,Tidak Bekerja / Fokus Kuliah,4,4,5,1,2,Pernah Konseling Psikolog Kampus
+Ekonomi & Bisnis,Politeknik Negeri / Vokasi,8,UKT Golongan 3-4 (Rp 2jt - 4jt),3.1,18,10.7,5.6,Kost Sendiri,2900000,Tidak Bekerja / Fokus Kuliah,2,3,5,1,4,Belum Pernah Karena Malu / Takut Stigma
+Teknik & Rekayasa,PTN Badan Hukum (PTN-BH),6,UKT Golongan 3-4 (Rp 2jt - 4jt),3.8,20,11.7,4.7,Tinggal Bersama Orang Tua,2250000,Freelance / Desain / Coding,4,1,4,4,3,Belum Pernah Karena Kendala Biaya
+Hukum,PTS Akreditasi Unggul,6,UKT Golongan 1-2 (Rp 500rb - 1jt),3.56,24,8.7,6.4,Tinggal Bersama Orang Tua,2350000,Kerja Part-Time F&B / Ritel,3,1,5,5,1,Belum Pernah Karena Kendala Biaya
+Teknik & Rekayasa,PTN Badan Hukum (PTN-BH),11,UKT Golongan 3-4 (Rp 2jt - 4jt),3.92,12,8.4,6.5,Kontrakan Bersama Teman,4500000,Tidak Bekerja / Fokus Kuliah,4,2,5,1,1,Pernah Konseling Telemedisin Online
+Ekonomi & Bisnis,Politeknik Negeri / Vokasi,9,UKT Golongan 1-2 (Rp 500rb - 1jt),3.24,6,8.5,6.3,Kost Sendiri,3500000,Kerja Part-Time F&B / Ritel,1,3,5,2,1,Belum Pernah Karena Malu / Takut Stigma
+MIPA & Sains Murni,PTS Akreditasi Unggul,6,UKT Golongan 3-4 (Rp 2jt - 4jt),3.45,19,5.2,6.7,Kost Sendiri,3350000,Ojek Online / Kurir Logistik,3,1,5,2,3,Pernah Konseling Psikolog Kampus
+Teknik & Rekayasa,PTN BLU / Satker,5,UKT Golongan 1-2 (Rp 500rb - 1jt),3.06,23,9.2,6.0,Tinggal Bersama Orang Tua,2150000,Tidak Bekerja / Fokus Kuliah,3,1,1,2,1,Konseling Komunitas / Teman Sebaya
+Ekonomi & Bisnis,PTN Badan Hukum (PTN-BH),11,UKT Golongan 1-2 (Rp 500rb - 1jt),3.69,8,7.0,4.9,Asrama Mahasiswa,4150000,Ojek Online / Kurir Logistik,2,2,3,2,1,Konseling Komunitas / Teman Sebaya
+Ilmu Komputer & IT,PTN Badan Hukum (PTN-BH),4,Penerima Beasiswa KIP-Kuliah / Penuh,3.34,22,7.0,5.2,Asrama Mahasiswa,5850000,Tidak Bekerja / Fokus Kuliah,5,1,3,3,2,Belum Pernah Karena Kendala Biaya
+Kedokteran & Kesehatan,PTN Badan Hukum (PTN-BH),2,UKT Golongan 3-4 (Rp 2jt - 4jt),4.0,16,8.9,6.0,Tinggal Bersama Orang Tua,2200000,Tidak Bekerja / Fokus Kuliah,4,3,3,1,2,Konseling Komunitas / Teman Sebaya
+Ekonomi & Bisnis,PTN BLU / Satker,12,UKT Golongan 3-4 (Rp 2jt - 4jt),3.02,14,6.7,5.8,Tinggal Bersama Orang Tua,1300000,Tidak Bekerja / Fokus Kuliah,1,2,5,1,1,Pernah Konseling Psikolog Kampus
+Kedokteran & Kesehatan,PTN Badan Hukum (PTN-BH),3,UKT Golongan 5-6 (Rp 5jt - 8jt),3.27,22,9.5,5.9,Rumah Saudara/Kerabat,1900000,Tidak Bekerja / Fokus Kuliah,5,2,3,2,3,Konseling Komunitas / Teman Sebaya
+Ekonomi & Bisnis,Perguruan Tinggi Keagamaan,4,UKT Golongan 5-6 (Rp 5jt - 8jt),2.96,23,10.6,6.5,Tinggal Bersama Orang Tua,1100000,Ojek Online / Kurir Logistik,4,1,3,2,1,Pernah Konseling Telemedisin Online
+Kedokteran & Kesehatan,PTS Akreditasi Unggul,6,UKT Golongan 5-6 (Rp 5jt - 8jt),2.72,19,10.0,5.5,Kost Sendiri,4500000,Kerja Part-Time F&B / Ritel,4,5,3,4,5,Konseling Komunitas / Teman Sebaya
+Ilmu Komputer & IT,PTN BLU / Satker,5,UKT Golongan 7-8 (> Rp 9jt),2.67,20,5.1,5.9,Kontrakan Bersama Teman,5000000,Tidak Bekerja / Fokus Kuliah,5,3,4,2,4,Pernah Konseling Psikolog Kampus
+Ekonomi & Bisnis,PTN BLU / Satker,7,UKT Golongan 7-8 (> Rp 9jt),2.55,18,11.4,5.5,Kost Sendiri,2200000,Tidak Bekerja / Fokus Kuliah,4,4,4,5,6,Pernah Konseling Psikolog Kampus
+Teknik & Rekayasa,PTS Akreditasi Unggul,5,Penerima Beasiswa KIP-Kuliah / Penuh,3.75,20,8.0,5.8,Asrama Mahasiswa,3200000,Kerja Part-Time F&B / Ritel,3,1,2,1,2,Belum Pernah Karena Malu / Takut Stigma
+Hukum,PTN BLU / Satker,9,UKT Golongan 5-6 (Rp 5jt - 8jt),2.8,6,6.1,5.5,Kost Sendiri,2300000,Freelance / Desain / Coding,4,4,4,3,3,Pernah Konseling Psikolog Kampus
+Ilmu Komputer & IT,PTN BLU / Satker,5,UKT Golongan 5-6 (Rp 5jt - 8jt),3.2,19,10.4,7.6,Kost Sendiri,3300000,Kerja Part-Time F&B / Ritel,5,2,1,1,1,Belum Pernah Karena Malu / Takut Stigma
+Pendidikan & Keguruan,PTN Badan Hukum (PTN-BH),5,UKT Golongan 1-2 (Rp 500rb - 1jt),2.96,23,8.1,7.0,Kost Sendiri,4600000,Tidak Bekerja / Fokus Kuliah,4,4,1,1,1,Konseling Komunitas / Teman Sebaya
+Pendidikan & Keguruan,Politeknik Negeri / Vokasi,5,UKT Golongan 7-8 (> Rp 9jt),3.43,21,8.6,4.8,Tinggal Bersama Orang Tua,1650000,Tidak Bekerja / Fokus Kuliah,2,4,4,1,3,Konseling Komunitas / Teman Sebaya
+Ilmu Komputer & IT,PTN BLU / Satker,9,UKT Golongan 5-6 (Rp 5jt - 8jt),3.03,8,6.7,5.9,Tinggal Bersama Orang Tua,2450000,Tidak Bekerja / Fokus Kuliah,4,2,5,2,1,Pernah Konseling Telemedisin Online
+MIPA & Sains Murni,PTS Akreditasi Unggul,3,UKT Golongan 5-6 (Rp 5jt - 8jt),3.45,21,8.4,7.1,Kontrakan Bersama Teman,6600000,Freelance / Desain / Coding,3,1,3,2,2,Konseling Komunitas / Teman Sebaya
+Ekonomi & Bisnis,PTN BLU / Satker,3,UKT Golongan 3-4 (Rp 2jt - 4jt),3.0,22,11.7,7.3,Kontrakan Bersama Teman,3100000,Usaha Online / Jualan Medsos,5,3,2,2,4,Konseling Komunitas / Teman Sebaya
+Kedokteran & Kesehatan,PTN Badan Hukum (PTN-BH),6,UKT Golongan 3-4 (Rp 2jt - 4jt),3.16,23,9.8,4.9,Kontrakan Bersama Teman,3700000,Tidak Bekerja / Fokus Kuliah,3,2,4,1,2,Pernah Konseling Psikolog Kampus
+Pendidikan & Keguruan,Politeknik Negeri / Vokasi,4,Penerima Beasiswa KIP-Kuliah / Penuh,3.13,20,9.1,7.1,Kost Sendiri,4400000,Ojek Online / Kurir Logistik,4,3,1,3,1,Pernah Konseling Telemedisin Online
+Ekonomi & Bisnis,PTN Badan Hukum (PTN-BH),7,UKT Golongan 3-4 (Rp 2jt - 4jt),3.41,22,8.5,4.2,Tinggal Bersama Orang Tua,1150000,Tidak Bekerja / Fokus Kuliah,2,4,3,3,4,Belum Pernah Karena Malu / Takut Stigma
+Ekonomi & Bisnis,Politeknik Negeri / Vokasi,6,Penerima Beasiswa KIP-Kuliah / Penuh,3.05,20,12.7,3.3,Tinggal Bersama Orang Tua,1700000,Tidak Bekerja / Fokus Kuliah,1,1,5,1,0,Konseling Komunitas / Teman Sebaya
+Ekonomi & Bisnis,PTN Badan Hukum (PTN-BH),2,UKT Golongan 3-4 (Rp 2jt - 4jt),3.98,17,7.2,6.3,Kost Sendiri,4950000,Tidak Bekerja / Fokus Kuliah,4,3,4,1,2,Konseling Komunitas / Teman Sebaya
+Ilmu Komputer & IT,PTN Badan Hukum (PTN-BH),6,UKT Golongan 5-6 (Rp 5jt - 8jt),3.27,24,13.4,5.2,Kost Sendiri,3150000,Tidak Bekerja / Fokus Kuliah,5,2,5,4,3,Pernah Konseling Psikolog Kampus
+Hukum,Perguruan Tinggi Keagamaan,10,UKT Golongan 3-4 (Rp 2jt - 4jt),3.02,6,10.6,4.3,Kost Sendiri,4000000,Tidak Bekerja / Fokus Kuliah,4,4,4,4,3,Konseling Komunitas / Teman Sebaya
+Teknik & Rekayasa,PTN BLU / Satker,4,UKT Golongan 1-2 (Rp 500rb - 1jt),3.33,16,3.0,7.4,Kost Sendiri,3150000,Ojek Online / Kurir Logistik,2,2,1,3,1,Belum Pernah Karena Malu / Takut Stigma
+Hukum,PTN Badan Hukum (PTN-BH),6,UKT Golongan 7-8 (> Rp 9jt),2.81,21,9.4,5.3,Tinggal Bersama Orang Tua,1450000,Tidak Bekerja / Fokus Kuliah,4,3,4,4,3,Belum Pernah Karena Malu / Takut Stigma
+Hukum,PTN BLU / Satker,13,UKT Golongan 3-4 (Rp 2jt - 4jt),3.1,14,11.4,3.4,Kontrakan Bersama Teman,2900000,Tidak Bekerja / Fokus Kuliah,2,3,5,3,4,Belum Pernah Karena Malu / Takut Stigma
+Teknik & Rekayasa,PTN BLU / Satker,10,UKT Golongan 3-4 (Rp 2jt - 4jt),3.07,14,11.8,6.8,Kost Sendiri,5700000,Tidak Bekerja / Fokus Kuliah,3,5,5,3,3,Belum Pernah Karena Malu / Takut Stigma
+Ilmu Sosial & Politik,PTN Badan Hukum (PTN-BH),8,UKT Golongan 1-2 (Rp 500rb - 1jt),3.36,24,11.7,5.2,Kontrakan Bersama Teman,7500000,Freelance / Desain / Coding,1,5,4,4,4,Pernah Konseling Telemedisin Online
+Ilmu Komputer & IT,PTN Badan Hukum (PTN-BH),5,UKT Golongan 3-4 (Rp 2jt - 4jt),3.32,23,8.1,5.8,Asrama Mahasiswa,6850000,Tidak Bekerja / Fokus Kuliah,1,3,2,3,1,Konseling Komunitas / Teman Sebaya
+Ilmu Sosial & Politik,PTN Badan Hukum (PTN-BH),4,UKT Golongan 3-4 (Rp 2jt - 4jt),3.38,24,9.9,6.8,Kost Sendiri,3500000,Usaha Online / Jualan Medsos,4,1,4,3,1,Belum Pernah Karena Kendala Biaya
+Teknik & Rekayasa,PTN Badan Hukum (PTN-BH),6,UKT Golongan 5-6 (Rp 5jt - 8jt),3.77,20,11.1,3.8,Kontrakan Bersama Teman,6000000,Kerja Part-Time F&B / Ritel,4,3,4,4,2,Pernah Konseling Psikolog Kampus
+MIPA & Sains Murni,PTN BLU / Satker,8,UKT Golongan 3-4 (Rp 2jt - 4jt),3.8,22,9.2,5.6,Kost Sendiri,5150000,Tidak Bekerja / Fokus Kuliah,3,5,4,4,5,Pernah Konseling Telemedisin Online
+Hukum,PTN Badan Hukum (PTN-BH),9,Penerima Beasiswa KIP-Kuliah / Penuh,2.86,14,9.9,6.3,Kost Sendiri,5300000,Tidak Bekerja / Fokus Kuliah,2,5,4,2,1,Belum Pernah Karena Malu / Takut Stigma
+Ilmu Komputer & IT,Perguruan Tinggi Keagamaan,5,UKT Golongan 5-6 (Rp 5jt - 8jt),3.95,21,11.5,6.6,Tinggal Bersama Orang Tua,1050000,Tidak Bekerja / Fokus Kuliah,5,2,2,3,1,Belum Pernah Karena Malu / Takut Stigma
+Hukum,PTS Akreditasi Unggul,11,UKT Golongan 5-6 (Rp 5jt - 8jt),3.22,10,10.7,6.8,Tinggal Bersama Orang Tua,1150000,Tidak Bekerja / Fokus Kuliah,3,1,4,2,0,Belum Pernah Karena Malu / Takut Stigma
+Kedokteran & Kesehatan,PTN Badan Hukum (PTN-BH),5,Penerima Beasiswa KIP-Kuliah / Penuh,3.17,17,10.4,5.8,Tinggal Bersama Orang Tua,1100000,Tidak Bekerja / Fokus Kuliah,3,3,4,1,1,Belum Pernah Karena Kendala Biaya
