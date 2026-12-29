@@ -4,127 +4,89 @@
 
 ---
 
-## 📌 Status Terkini (Last Updated: 22 Desember 2026)
-- **Pertemuan Terakhir:** Sesi 13-14: Analisis *Outlier* berbasis logika domain, *Feature Reduction*, dan kelengkapan pipeline ML (Tahap 0 sampai 11).
-- **Tugas Besar (Tubes) ML:**
-  - Pendekatan final: *Supervised Learning* (Klasifikasi 4 kelas) dengan target `kategori_keparahan_depresi_kecemasan`.
-  - Dataset utama bersih: `05_Rencana Project Tubes ML/Dataset/indonesia_kesehatan_mental_gen_z_akademik_enriched_2026_2.csv` (10.000 baris x 29 kolom, 0 *missing values*).
-  - Analisis *outlier* selesai: seluruh *outlier* IQR pada 6 fitur utama dipertahankan (`PENANGANAN_OUTLIER = "biarkan"`) karena masih dalam batas realita mahasiswa (`ATURAN_WAJAR`).
-  - Notebook aktif di `05_Rencana Project Tubes ML/`:
-    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_v2.ipynb` (Tahap 0-8 + Kurva ROC OvR + ToC rapi).
-    - `Proyek_ML_Deteksi_Kesehatan_Mental_Kelompok5_v3_Lengkap.ipynb` (Lengkap Tahap 0-11: Optimasi GridSearchCV, Pemilihan Model Terbaik `SVM (Tuned)` dengan Akurasi 91,8% & Recall Kritis 95,1%, serta Deployment `.joblib` + simulasi prediksi mahasiswa baru).
-  - Artefak model tersimpan: `05_Rencana Project Tubes ML/Model/model_kesehatan_mental_terbaik.joblib`.
-  - **Link Colab/Drive Kelompok 5:** [Notebook Awal](https://drive.google.com/file/d/1blhm3E_PGfS-ea4wXVyL9KwPY3HJfl-2/view?usp=sharing) | [Notebook Rapi](https://drive.google.com/file/d/1dxlaLN_Qb-vdclMI_AZChHlcL6aXahK-/view?usp=sharing).
-- **Fokus Selanjutnya:**
-  1. Review visualisasi hasil akhir `v3_Lengkap.ipynb` di VS Code atau Google Colab.
-  2. Jika diperlukan deployment antarmuka web (misalnya Streamlit/Gradio), tinggal panggil file `.joblib` yang sudah tersedia di folder `Model/`.
+## 📌 Status Terkini (Last Updated: 29 Desember 2026)
+- **Pertemuan Terakhir:** Persiapan Sesi Akhir Offline (Finishing Tugas Kelompok ML & Praktikum Persiapan UAS).
+- **Perapihan Repositori:** Seluruh struktur folder dan penamaan file telah diseragamkan (`01_Materi_Perkuliahan/`, `02_Praktikum_dan_Dataset/`, `03_Tugas_Laporan_Naive_Bayes/`, `04_Proyek_Tubes_ML/`) serta arsip lama yang tidak terpakai telah dibersihkan.
+- **Tugas Besar (Tubes) ML - Status: SIAP DEMO & FINISHING (100% Teknis):**
+  - **Topik Final:** Sistem Deteksi Dini Risiko Gangguan Kesehatan Mental Mahasiswa Indonesia Berbasis *Supervised Machine Learning* (Klasifikasi 4 kelas: `Minimal`, `Ringan`, `Sedang`, `Berat / Kritis`).
+  - **Dataset Utama:** `04_Proyek_Tubes_ML/Dataset/indonesia_kesehatan_mental_gen_z_akademik_enriched_2026_2.csv` (10.000 baris x 29 kolom, 0 *missing values*, 0 duplikat).
+  - **Kebijakan *Outlier*:** Seluruh *outlier* IQR pada 6 kolom dipertahankan (`PENANGANAN_OUTLIER = "biarkan"`) karena valid secara realita mahasiswa dan menjadi sinyal penting kelas kritis; 0 nilai melanggar `ATURAN_WAJAR`.
+  - **Notebook Final (Tahap 0-11):** `04_Proyek_Tubes_ML/Proyek_ML_Kesehatan_Mental_Kelompok5_Final.ipynb` (26/26 sel kode tereksekusi bersih, 0 error).
+  - **Model Terbaik:** `SVM (Tuned, C=2.0)` dengan **Akurasi Uji 91,8%**, **F1 Macro 90,8%**, **Recall Kelas `Berat / Kritis` 95,1%**, **ROC AUC 0,990**, dan status **WAJAR** (selisih latih-uji 0,062).
+  - **Artefak Model:** `04_Proyek_Tubes_ML/Model/model_kesehatan_mental_terbaik.joblib` (1.497,7 KB).
+  - **Dokumen Informasi Komprehensif (Format Kampus):** `04_Proyek_Tubes_ML/Informasi_Lengkap_Proyek_ML_Kelompok5.docx` (8 Bab lengkap dari titik 0, *EDA*, *outlier*, komparasi model, *deployment*, pembagian peran tim, hingga Q&A dosen).
+  - **Aplikasi Web Demo Interaktif (*Streamlit*):** `04_Proyek_Tubes_ML/app.py` (3 Tab: Skrining Mandiri dengan 3 Preset Demo, Evaluasi & Performa Model, serta Dashboard Analitik Anonim 10.000 Mahasiswa).
+    - Cara menjalankan: `cd 04_Proyek_Tubes_ML` lalu `python -m streamlit run app.py`.
+- **Fokus Selanjutnya (Sesi Offline Besok):**
+  1. Demonstrasikan notebook final dan aplikasi web *Streamlit* (`app.py`) di kelas.
+  2. Gunakan `Informasi_Lengkap_Proyek_ML_Kelompok5.docx` sebagai pegangan pembagian peran 4 anggota dan tanya jawab (Q&A) dosen.
+  3. Lakukan `git commit` dan `git push` agar perubahan struktur rapi ini sinkron ke GitHub sebelum kelas.
 
 ---
 
 ## 🗂️ Rekapitulasi Materi & Pertemuan
 
-### 1. Sesi 1 — Pengantar Machine Learning
+### 1. Sesi 01 - Pengantar Machine Learning
 - **Status:** Selesai dipelajari.
-- **Materi:** `01_Materi Perkuliahan/Sesi 1-Pengantar Machine_Learning.pptx`
-- **Poin Kunci:** Definisi ML vs *rule-based programming*, 3 paradigma utama (Supervised, Unsupervised, Reinforcement Learning).
+- **Materi:** `01_Materi_Perkuliahan/Sesi_01_Pengantar_Machine_Learning.pptx` & `.pdf`
+- **Poin Kunci:** Definisi ML vs *rule-based programming*, 3 paradigma utama (*Supervised*, *Unsupervised*, *Reinforcement Learning*).
 
-### 2. Sesi 2 — Machine Learning menggunakan Python (Bagian 1)
+### 2. Sesi 02 - Machine Learning menggunakan Python (Bagian 1)
 - **Status:** Selesai dipelajari & dipraktikkan.
-- **Materi:** `01_Materi Perkuliahan/Sesi 2 Machine_Learning_Python_Bagian1.pdf`
-- **Poin Kunci:** Google Colab, tipe data (List, Tuple, Dictionary), fungsi bawaan, modul `pandas`, dan visualisasi dasar `matplotlib`.
+- **Materi:** `01_Materi_Perkuliahan/Sesi_02_Python_untuk_Machine_Learning_Bagian1.pdf`
+- **Poin Kunci:** Google Colab, struktur data (*List*, *Tuple*, *Dictionary*), fungsi bawaan, `pandas`, dan `matplotlib`.
 
-### 3. Sesi 3 & 4 — Data Preparation, EDA, Data Preprocessing & Lanjutan
+### 3. Sesi 03 & 04 - Data Preparation, EDA, & Preprocessing Lanjutan
 - **Status:** Selesai dipelajari & dipraktikkan.
 - **Materi:**
-  - `01_Materi Perkuliahan/Data_Preparation_EDA_Preprocessing.pdf`
-  - `01_Materi Perkuliahan/Materi_Lanjutan_Data_Preparation.pdf`
-- **Dataset:** `02_Praktikum & Dataset/student_data_dirty.csv` & `nilai mahasiswa.csv`
-- **Poin Kunci:**
-  - **EDA:** Deteksi *missing values*, nilai tidak logis (umur/absensi negatif), dan inkonsistensi huruf/spasi (`.str.strip().str.upper()`).
-  - **Cleansing:** Imputasi median/modus, pemotongan outlier (*capping*) berbasis IQR, dan `drop_duplicates()` di tahap akhir.
-  - **Transformasi:** Min-Max Normalization ($[0, 1]$), Z-Score Standardization, Label vs One-Hot vs Target Encoding, dan PCA.
-  - **Data Splitting:** Porsi ideal 70% Train, 15% Validation, 15% Test; Stratified Split & Time Series Split.
+  - `01_Materi_Perkuliahan/Sesi_03_Data_Preparation_EDA_Preprocessing.pdf`
+  - `01_Materi_Perkuliahan/Sesi_04_Materi_Lanjutan_Data_Preparation.pdf`
+- **Dataset:** `02_Praktikum_dan_Dataset/student_data_dirty.csv`, `student_data_dirty.xlsx`, & `nilai_mahasiswa.csv`
+- **Poin Kunci:** EDA, *cleansing* (imputasi, IQR *capping*, `drop_duplicates`), Min-Max vs Z-Score, Label/One-Hot/Target Encoding, PCA, dan *Stratified/Time-Series Split*.
 
-### 4. Sesi 6 — Supervised Learning: Decision Tree (Pohon Keputusan)
+### 4. Sesi 06 - Supervised Learning: Decision Tree
 - **Status:** Selesai dipelajari.
-- **Materi:** `01_Materi Perkuliahan/Sesi 6 -Decision Tree.pdf`
-- **Poin Kunci:**
-  - **Anatomi:** *Root Node*, *Decision Node*, *Leaf Node*, dan proses *Pruning*.
-  - **Kriteria Splitting:** Gini Impurity ($G = 1 - \sum p_i^2$) & Entropy.
-  - **Studi Kasus Kelayakan Kredit:**
-    - Kasus Univariat (Gaji): Pencarian *threshold* terbaik di 12,5 jt dan 3,5 jt.
-    - Kasus Multivariat (Aset, Gaji, Pinjaman, Tenor, Skor): Akar terbaik jatuh pada `skor <= 615` (Gini terendah = 0,13).
-  - **Feature Importance:** Diukur dari besar penurunan Gini Impurity.
-  - **Mitigasi Overfitting:** Pembatasan `max_depth`, `min_samples_split`, dan pruning.
+- **Materi:** `01_Materi_Perkuliahan/Sesi_06_Supervised_Learning_Decision_Tree.pdf`
+- **Poin Kunci:** *Root/Decision/Leaf Node*, *Pruning*, *Gini Impurity* ($G = 1 - \sum p_i^2$), *Entropy*, *Feature Importance*, dan mitigasi *overfitting*.
 
-### 5. Sesi 9 — Unsupervised Learning: K-Means Clustering
+### 5. Sesi 09 - Unsupervised Learning: K-Means Clustering
 - **Status:** Selesai dipelajari.
-- **Materi:** `01_Materi Perkuliahan/Sesi 9 -Unsupervised Learning K-Means Clustering.pdf`
-- **Poin Kunci:**
-  - **Konsep Inti:** Pembelajaran tanpa label (*unlabeled*), pengelompokan berbasis jarak kemiripan (*Euclidean distance*).
-  - **Siklus 5 Langkah:** Inisialisasi $K$ centroid acak $\rightarrow$ asosiasi anggota $\rightarrow$ geser posisi centroid (rata-rata) $\rightarrow$ iterasi hingga konvergen.
-  - **Evaluasi Nilai K:** *Elbow Method* (mencari siku penurunan inersia) dan *Silhouette Score* (kerapian dan keterpisahan antar-klaster).
-  - **Studi Kasus Kredit Koperasi (250 data):** Terpilih $K = 3$ (Profil Kuat, Menengah, Berisiko), divisualisasikan menggunakan reduksi dimensi PCA 2D.
-  - **Link Praktikum:** [Colab K-Means Sesi 9](https://colab.research.google.com/drive/1QU8qccHKObL4PDrdvWQE9COaXT01l-km?usp=sharing).
+- **Materi:** `01_Materi_Perkuliahan/Sesi_09_Unsupervised_Learning_KMeans_Clustering.pdf` & simulasi di `01_Materi_Perkuliahan/Simulasi_dan_Diagram/`
+- **Poin Kunci:** *Euclidean distance*, siklus centroid, *Elbow Method*, *Silhouette Score*, dan PCA 2D.
+- **Link Praktikum:** [Colab K-Means Sesi 9](https://colab.research.google.com/drive/1QU8qccHKObL4PDrdvWQE9COaXT01l-km?usp=sharing).
 
-### 6. Sesi 12 — Membagi Data, Melatih Model, dan Mengevaluasi Model
-- **Status:** Selesai dipelajari (teori & dataset lokal).
-- **Materi:** `01_Materi Perkuliahan/Sesi12_Membagi_Data_Melatih_dan_Menilai_Model.pdf`
-- **Dataset:** `02_Praktikum & Dataset/dataset_kelayakan_kredit.csv` (1.200 baris × 10 kolom, rasio kelas 70:30).
-- **Link Praktikum:** [Colab Sesi 12 — praktikum_kelayakan_kredit (4).ipynb](https://colab.research.google.com/drive/1Zq1mMqmtmWIhsyuseIbuS1NCPVCfF3OM?usp=sharing).
-- **Poin Kunci:**
-  - **Train/Test Split:** Menghindari *Overfitting* dan *Data Leakage* (3 metode: Acak 80:20 / 60:20:20, Stratifikasi + 5-Fold Cross Validation, dan Time Series).
-  - **3 Model Klasifikasi:** *Decision Tree* (*white-box*), *SVM* (wajib normalisasi/standarisasi fitur), dan *Naive Bayes*.
-  - **Evaluasi Model:** *Confusion Matrix* (`TP`, `FP`, `FN`, `TN`), *Accuracy*, *Precision*, *Recall*, *F1-Score*, dan *ROC-AUC*.
+### 6. Sesi 12 - Membagi Data, Melatih Model, dan Mengevaluasi Model
+- **Status:** Selesai dipelajari.
+- **Materi:** `01_Materi_Perkuliahan/Sesi_12_Membagi_Data_Melatih_dan_Menilai_Model.pdf`
+- **Dataset:** `02_Praktikum_dan_Dataset/dataset_kelayakan_kredit.csv`
+- **Link Praktikum:** [Colab Sesi 12](https://colab.research.google.com/drive/1Zq1mMqmtmWIhsyuseIbuS1NCPVCfF3OM?usp=sharing).
 
-### 7. Evaluasi & Kuis
-- **Materi:** `SOAL KUIS MACHINE LEARNING.pdf`
-- **Cakupan:** Klasifikasi Supermarket (*Unsupervised*), Prediksi Diabetes (*Supervised*), Lampu Lalu Lintas Pintar (*Reinforcement*), Manfaat EDA, dan Anatomi Node Decision Tree (Deteksi Spam).
+### 7. Sesi 13-14 - Template Proyek ML & Finishing Tugas Besar
+- **Materi:** `01_Materi_Perkuliahan/Sesi_13_Template_Proyek_ML.ipynb` & `01_Materi_Perkuliahan/Simulasi_dan_Diagram/Data_Pipeline_Pengembangan_Model_ML.jpeg`
+- **Catatan & Evaluasi:** `01_Materi_Perkuliahan/Catatan_dan_Evaluasi/` (`Ringkasan_Catatan_Kuliah_ML_Hasbi.docx`, `Soal_Kuis_Machine_Learning.pdf`, `Catatan_Foto_Kuliah_2026-10-06.jpeg`).
 
 ---
 
 ## 📝 Status Tugas & Proyek
 
-### Tugas Kelompok 5 — Analisis Algoritma Naive Bayes
+### 1. Tugas Kelompok 5 - Analisis Algoritma Naive Bayes
 - **Status:** **100% Rampung**
-- **File Dokumen Final:**
-  `03_Tugas Laporan Naive Bayes/Laporan Analisis Algoritma Machine Learning - Kelompok 5 Naive Bayes (Sesuai Template & Format).docx`
-- **Kesesuaian Format:**
-  - Mengikuti struktur template baru dosen (`1. Pendahuluan` s/d `6. Daftar Pustaka`).
-  - Dilengkapi 2 gambar visualisasi (Dekomposisi Teorema Bayes & Grafik Distribusi 1D/2D Gaussian) + Tabel Parameter/Hyperparameter.
-  - Memenuhi standar margin resmi kampus (Inside 3 cm, Kanan/Atas/Bawah 2.5 cm, TNR 12 pt, Spasi 1.5, Alenia 0.75 cm, Istilah asing *italic*).
+- **File Final:** `03_Tugas_Laporan_Naive_Bayes/Laporan_Final_Kelompok5_Naive_Bayes.docx`
 
-### Tugas Besar (Tubes) — Rencana Project & Slide Presentasi
-- **Status:** **Draf Materi & Slide Selesai Disusun (Arsip Siap)**
-- **Folder Penyimpanan:** `05_Rencana Project Tubes ML/`
-- **Topik Terpilih:** **Sistem Deteksi Dini Risiko Gangguan Kesehatan Mental Mahasiswa Berbasis Machine Learning**
-- **Urgensi:** Isu kesehatan mental dan stres akademik di lingkungan kampus yang tinggi namun terhambat stigma sosial, membutuhkan sistem deteksi dini/pemetaan objektif dan privat.
-- **Dataset:** Kaggle (*Student Mental Health Dataset* dipublikasikan oleh Shariful Islam, lisensi CC0: Public Domain).
-- **Pendekatan:** *Supervised Learning* (Klasifikasi Biner & Multikelas).
-  - *Model Utama:* Random Forest Classifier (tahan overfitting, menghasilkan feature importance).
-  - *Model Pembanding:* Decision Tree (interpretable, transparan).
-  - *Model Baseline:* Gaussian Naive Bayes (cepat, selaras dengan tugas sebelumnya).
-- **Cakupan 6 Item Slide Wajib:**
-  1. Latar Belakang Masalah (Stres akademik, stigma sosial, under-reporting, late intervention).
-  2. Tujuan & Solusi (Screening mandiri, pemetaan faktor dominan, rekomendasi pencegahan).
-  3. Sumber Dataset (Kaggle public repository - Shariful Islam).
-  4. Penjelasan Dataset (Fitur demografi, akademik, psikologis, dan rencana data preprocessing).
-  5. Algoritma (Supervised learning: Random Forest, Decision Tree, Naive Bayes).
-  6. Hasil yang Diharapkan (Akurasi $\ge 85\%$, Recall kelas berisiko $\ge 90\%$, feature importance, prototype web screening).
-- **Berkas yang Tersimpan:**
-  - `05_Rencana Project Tubes ML/Materi_Presentasi_Tubes.md` (Dokumentasi teks & prompt AI).
-  - `05_Rencana Project Tubes ML/Deteksi_Dini_Kesehatan_Mental_Mahasiswa.pptx`
-  - `05_Rencana Project Tubes ML/Deteksi_Dini_Kesehatan_Mental_Mahasiswa_(2).pdf`
-  - `05_Rencana Project Tubes ML/Presentasi Deteksi Dini Kesehatan Mental Mahasiswa.pptx`
-  - `05_Rencana Project Tubes ML/Sistem Deteksi Dini Risiko Gangguan Kesehatan Mental Mahasiswa Berbasis Machine Learning.pptx`
-- **Action Item Berikutnya (Lanjut di Rumah):**
-  1. Review dan seleksi varian PPTX/PDF terbaik yang paling representatif.
-  2. Pastikan urutan dan kedalaman slide memenuhi ekspektasi dosen pengampu (Bu Titik Wihayanti).
-  3. Persiapan notebook & download dataset mentah untuk persiapan fase coding.
+### 2. Tugas Besar (Tubes) ML - Deteksi Dini Risiko Kesehatan Mental Mahasiswa
+- **Status:** **100% Siap Demo & Finishing**
+- **Folder Utama:** `04_Proyek_Tubes_ML/`
+- **Berkas Utama:**
+  - `Proyek_ML_Kesehatan_Mental_Kelompok5_Final.ipynb` (Notebook Tahap 0-11, 0 error)
+  - `Informasi_Lengkap_Proyek_ML_Kelompok5.docx` (Dokumentasi komprehensif format kampus)
+  - `app.py` & `requirements.txt` (Aplikasi web demo *Streamlit*)
+  - `cek_dataset.py` (Utilitas verifikasi dataset)
+  - `Model/model_kesehatan_mental_terbaik.joblib` (Artefak model `SVM Tuned`)
+  - `Dataset/indonesia_kesehatan_mental_gen_z_akademik_enriched_2026_2.csv` (Dataset utama 10.000 baris)
 
 ---
 
 ## 💻 Lingkungan Praktikum Lokal
-- **Jupyter Notebook:** `02_Praktikum & Dataset/Praktikum Python Hasbi As Shiddiq.ipynb`
-- **Python Version:** 3.14.x
+- **Jupyter Notebook Praktikum:** `02_Praktikum_dan_Dataset/Praktikum_Python_Hasbi.ipynb`
+- **Python Version:** 3.14.x (`scikit-learn 1.10.0`, `streamlit 1.69.0`, `pandas 3.0.5`, `python-docx 1.2.0`)
 - **Koneksi Remote Git:** Terhubung ke GitHub (`origin/main`).

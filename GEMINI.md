@@ -7,7 +7,7 @@
 - **Perguruan Tinggi:** Universitas Ma'soem, Sumedang (Tahun Akademik 2026/2027)
 - **Mata Kuliah:** Machine Learning
 - **Dosen Pengampu:** Titik Wihayanti, S.T., M.Kom.
-- **Kelompok:** Kelompok 5 (Topik Tugas: *Algoritma Naive Bayes*)
+- **Kelompok:** Kelompok 5
   - Anggota: Hasbi As Shiddiq (Ketua), Rizky Septian, Irham Muhamad Syam, Rachman Fauzy.
 
 ## 2. Aturan Peran & Gaya Komunikasi AI (Wajib Dipatuhi)
@@ -25,13 +25,13 @@
 
 ## 3. Peta Struktur Folder
 ```text
-D:\HASBI\PERKULIAHAN\ML\
-├── 01_Materi Perkuliahan/      # Slide, PDF, soal kuis, diagram pipeline, & template dosen
-├── 02_Praktikum & Dataset/       # Notebook praktikum kelas & dataset latihan
-├── 03_Tugas Laporan Naive Bayes/ # Laporan final kelompok 5, template dosen, dan arsip
-├── 05_Rencana Project Tubes ML/  # Proyek Tugas Besar ML (Dataset, Dokumen, Model, Slide, Notebook v2 & v3)
-├── GEMINI.md                     # File instruksi & konteks otomatis workspace ini
-└── PROGRESS.md                   # Catatan progres terkini materi, praktikum, dan tugas
+machine-learning/
+├── 01_Materi_Perkuliahan/          # Slide & PDF Sesi 01-13, Simulasi_dan_Diagram/, Catatan_dan_Evaluasi/
+├── 02_Praktikum_dan_Dataset/       # Notebook praktikum kelas & dataset latihan (.csv, .xlsx)
+├── 03_Tugas_Laporan_Naive_Bayes/   # Laporan final Kelompok 5, template dosen, dan Aset_dan_Script/
+├── 04_Proyek_Tubes_ML/             # Proyek Tugas Besar ML Final (Notebook, app.py Streamlit, .docx lengkap, Dataset, Model .joblib, Slide)
+├── GEMINI.md                       # File instruksi & konteks otomatis workspace ini
+└── PROGRESS.md                     # Catatan progres terkini materi, praktikum, dan tugas
 ```
 
 ## 4. Instruksi Progres Sesi Baru
