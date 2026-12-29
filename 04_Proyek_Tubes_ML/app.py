@@ -1,4 +1,5 @@
 import os
+import warnings
 import joblib
 import numpy as np
 import pandas as pd
@@ -225,13 +226,89 @@ PRESETS = {
 
 
 # =============================================================================
-# LOAD MODEL & DATASET (CACHED)
+# LOAD MODEL & DATASET (CACHED + AUTO-FALLBACK CLOUD)
 # =============================================================================
+KOLOM_DIBUANG_PIPELINE = [
+    "responden_id",
+    "timestamp_survei",
+    "provinsi_domisili_kampus",
+    "teks_refleksi_kondisi_mental",
+    "panjang_karakter_refleksi",
+    "jumlah_kata_refleksi",
+    "penalaran_psikologis_cot",
+    "posterior_confidence",
+    "indeks_beban_stres_kumulatif",
+    "skor_resiliensi_psikologis",
+    "rasio_defisit_tidur_terhadap_layar",
+]
+TARGET_COL = "kategori_keparahan_depresi_kecemasan"
+
+
+def _latih_fallback_svm():
+    """Fallback otomatis jika file .joblib tidak kompatibel dengan versi sklearn server cloud."""
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import LabelEncoder, StandardScaler
+    from sklearn.svm import SVC
+
+    df = pd.read_csv(DATASET_PATH)
+    data = df.drop(columns=[k for k in KOLOM_DIBUANG_PIPELINE if k in df.columns]).copy()
+
+    kolom_kategori = [
+        k for k in data.columns
+        if k != TARGET_COL and not pd.api.types.is_numeric_dtype(data[k])
+    ]
+    kolom_angka = [
+        k for k in data.columns
+        if k != TARGET_COL and pd.api.types.is_numeric_dtype(data[k])
+    ]
+    for k in kolom_kategori:
+        data[k] = data[k].astype(str).str.strip()
+
+    pengkode = LabelEncoder()
+    y = pd.Series(pengkode.fit_transform(data[TARGET_COL]), index=data.index)
+    nama_kelas = [str(k) for k in pengkode.classes_]
+
+    X = pd.get_dummies(data.drop(columns=[TARGET_COL]), columns=kolom_kategori, dtype=int)
+    scaler_angka = StandardScaler()
+    X[kolom_angka] = scaler_angka.fit_transform(X[kolom_angka])
+
+    X_latih, _, y_latih, _ = train_test_split(
+        X, y, test_size=0.2, stratify=y, random_state=42
+    )
+    model = SVC(C=2.0, probability=True, class_weight="balanced", random_state=42)
+    model.fit(X_latih, y_latih)
+
+    return {
+        "nama_model": "SVM (Tuned)",
+        "model": model,
+        "scaler": scaler_angka,
+        "label_encoder": pengkode,
+        "kolom_fitur_final": list(X.columns),
+        "kolom_angka": list(kolom_angka),
+        "kolom_kategori": list(kolom_kategori),
+        "nama_kelas": nama_kelas,
+        "sumber_muat": "Fallback Re-train Cloud (SVM C=2.0)",
+    }
+
+
 @st.cache_resource
 def muat_model():
-    if not os.path.exists(MODEL_PATH):
-        raise FileNotFoundError(f"File model tidak ditemukan di: {MODEL_PATH}")
-    return joblib.load(MODEL_PATH)
+    if os.path.exists(MODEL_PATH):
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                paket = joblib.load(MODEL_PATH)
+            # Uji cepat inferensi 1 baris untuk memastikan kompatibilitas versi scikit-learn
+            dummy = pd.DataFrame(
+                [[0.0] * len(paket["kolom_fitur_final"])],
+                columns=paket["kolom_fitur_final"],
+            )
+            _ = paket["model"].predict_proba(dummy)
+            paket["sumber_muat"] = "Artefak .joblib"
+            return paket
+        except Exception:
+            pass
+    return _latih_fallback_svm()
 
 
 @st.cache_data
