@@ -14,13 +14,12 @@
   - **Notebook Final (Tahap 0-11):** `04_Proyek_Tubes_ML/Proyek_ML_Kesehatan_Mental_Kelompok5_Final.ipynb` (26/26 sel kode tereksekusi bersih, 0 error).
   - **Model Terbaik:** `SVM (Tuned, C=2.0)` dengan **Akurasi Uji 91,8%**, **F1 Macro 90,8%**, **Recall Kelas `Berat / Kritis` 95,1%**, **ROC AUC 0,990**, dan status **WAJAR** (selisih latih-uji 0,062).
   - **Artefak Model:** `04_Proyek_Tubes_ML/Model/model_kesehatan_mental_terbaik.joblib` (1.497,7 KB).
-  - **Dokumen Informasi Komprehensif (Format Kampus):** `04_Proyek_Tubes_ML/Informasi_Lengkap_Proyek_ML_Kelompok5.docx` (8 Bab lengkap dari titik 0, *EDA*, *outlier*, komparasi model, *deployment*, pembagian peran tim, hingga Q&A dosen).
-  - **Aplikasi Web Demo Interaktif (*Streamlit*):** `04_Proyek_Tubes_ML/app.py` (3 Tab: Skrining Mandiri dengan 3 Preset Demo, Evaluasi & Performa Model, serta Dashboard Analitik Anonim 10.000 Mahasiswa) - **SUDAH LIVE di Streamlit Community Cloud**.
+  - **Dokumen Informasi Komprehensif (Format Kampus):** `04_Proyek_Tubes_ML/Informasi_Lengkap_Proyek_ML_Kelompok5.docx` (Dokumen tunggal 8 Bab lengkap dari titik 0, *EDA*, *outlier*, komparasi model, Sesi 15 *Deployment*, link *live*, pembagian peran tim, hingga 6 Q&A dosen; arsip draf lama `Dokumen/` sudah dihapus).
+  - **Aplikasi Web Demo Interaktif (*Streamlit*):** `04_Proyek_Tubes_ML/app.py` (3 Tab: Skrining Mandiri dengan 3 Preset Demo, Evaluasi & Performa Model, serta Dashboard Analitik Anonim 10.000 Mahasiswa) - **LIVE:** https://deteksi-mental-mahasiswa-kel5.streamlit.app/
     - Cara menjalankan lokal: klik 2x `04_Proyek_Tubes_ML/jalankan_demo.bat` atau `python -m streamlit run app.py`.
 - **Fokus Selanjutnya (Sesi Offline Besok):**
-  1. Demonstrasikan notebook final dan aplikasi web *Streamlit* (`app.py`) di kelas.
-  2. Gunakan `Informasi_Lengkap_Proyek_ML_Kelompok5.docx` sebagai pegangan pembagian peran 4 anggota dan tanya jawab (Q&A) dosen.
-  3. Lakukan `git commit` dan `git push` agar perubahan struktur rapi ini sinkron ke GitHub sebelum kelas.
+  1. Demonstrasikan notebook final dan aplikasi web *Streamlit* (live: https://deteksi-mental-mahasiswa-kel5.streamlit.app/ atau lokal via `jalankan_demo.bat`) di kelas.
+  2. Gunakan `Informasi_Lengkap_Proyek_ML_Kelompok5.docx` sebagai pegangan tunggal pembagian peran 4 anggota dan tanya jawab (Q&A) dosen.
 
 ---
 
